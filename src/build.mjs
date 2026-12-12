@@ -1,0 +1,372 @@
+// Renders every page in every language from locales/*.json. No dependencies.
+// Usage: node src/build.mjs
+import { createHash } from 'node:crypto';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { CATEGORIES, LANGUAGES, QUESTIONS, YESNO, LIMITS } from '../public/js/schema.js';
+
+process.chdir(fileURLToPath(new URL('..', import.meta.url)));
+
+const SITE = 'https://ai.dominikphotofficial.lt';
+const EMAIL = 'ai@dominikphotofficial.lt';
+const LANG_NAMES = { en: 'English', lt: 'Lietuvių', ru: 'Русский' };
+const PROJECTS = ['azuolynasfilmfestival.lt', 'corporation.dominikphotofficial.lt'];
+const locales = Object.fromEntries(
+  LANGUAGES.map((l) => [l, JSON.parse(readFileSync(`locales/${l}.json`, 'utf8'))]),
+);
+
+// Fail the build if a translation is missing or has a different shape.
+function compare(a, b, path) {
+  if (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b)) throw new Error(`Mismatch at ${path}`);
+  if (typeof a === 'string') { if (!b.trim()) throw new Error(`Empty string at ${path}`); return; }
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  for (const key of keys) {
+    if (!(key in a) || !(key in b)) throw new Error(`Missing key ${path}.${key}`);
+    compare(a[key], b[key], `${path}.${key}`);
+  }
+}
+LANGUAGES.forEach((l) => compare(locales.en, locales[l], l));
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const rich = (s) => esc(s)
+  .replace(/\[[^\]]+\]/g, (m) => `<mark>${m}</mark>`)
+  .replace(/ai@dominikphotofficial\.lt/g, `<a href="mailto:${EMAIL}">${EMAIL}</a>`);
+const map = (list, fn) => list.map(fn).join('\n');
+const prefix = (l) => (l === 'en' ? '' : `/${l}`);
+const url = (l, path) => `${prefix(l)}/${path}`;
+
+const BOOT = "document.documentElement.classList.add('js')";
+const BOOT_HASH = createHash('sha256').update(BOOT).digest('base64');
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'sha256-${BOOT_HASH}'`,
+  "connect-src 'self' https://*.cloudfunctions.net https://*.run.app",
+  "img-src 'self' data:",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ');
+
+function head(l, t, { path, title, description, noindex }) {
+  const canonical = `${SITE}${url(l, path)}`;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'AI Development',
+    url: canonical,
+    inLanguage: l,
+    description: t.meta.description,
+    creator: { '@type': 'Person', name: 'Dominik Šuškevič' },
+  };
+  return `<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">
+${map(LANGUAGES, (x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${url(x, path)}">`)}
+<link rel="alternate" hreflang="x-default" href="${SITE}${url('en', path)}">`}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Development">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:locale" content="${t.meta.ogLocale}">
+<meta property="og:image" content="${SITE}/images/og-${l}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(t.hero.title.join(' '))}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${SITE}/images/og-${l}.png">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/literata-${l === 'ru' ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${map(['reset', 'variables', 'typography', 'layout', 'components', 'responsive'], (n) => `<link rel="stylesheet" href="/css/${n}.css">`)}
+<script>${BOOT}</script>
+<script type="module" src="/js/main.js"></script>
+${path === '' ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
+</head>`;
+}
+
+function header(l, t, path) {
+  const home = url(l, '');
+  const nav = [['top', 'home'], ['about', 'about'], ['what-we-do', 'work'], ['how-it-works', 'process'], ['projects', 'projects'], ['faq', 'faq'], ['contact', 'contact']];
+  return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="wordmark" href="${home}">AI Development</a>
+<button class="nav-toggle btn btn--ghost btn--small" type="button" aria-expanded="false" aria-controls="site-nav" data-open="${esc(t.ui.menu)}" data-close="${esc(t.ui.close)}">${esc(t.ui.menu)}</button>
+<div class="site-nav" id="site-nav">
+<nav aria-label="${esc(t.ui.mainNav)}"><ul class="nav-list">
+${map(nav, ([id, key]) => `<li><a href="${path === '' ? '' : home}#${id}">${esc(t.nav[key])}</a></li>`)}
+</ul></nav>
+<nav aria-label="${esc(t.ui.language)}"><ul class="lang">
+${map(LANGUAGES, (x) => `<li><a href="${url(x, path)}" lang="${x}" hreflang="${x}" title="${LANG_NAMES[x]}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a></li>`)}
+</ul></nav>
+<a class="btn btn--small" href="${url(l, 'pages/start.html')}">${esc(t.ui.start)}</a>
+</div>
+</div>
+</header>`;
+}
+
+const footer = (l, t) => `<footer class="site-footer">
+<div class="wrap">
+<p>${esc(t.footer.by)} ${esc(t.footer.nocookies)}</p>
+<nav aria-label="${esc(t.ui.footerNav)}"><ul>
+<li><a href="${url(l, 'pages/privacy.html')}">${esc(t.footer.privacy)}</a></li>
+<li><a href="${url(l, 'pages/terms.html')}">${esc(t.footer.terms)}</a></li>
+</ul></nav>
+</div>
+</footer>`;
+
+const page = (l, t, meta, body) => `<!doctype html>
+<html lang="${l}">
+${head(l, t, meta)}
+<body id="top">
+${header(l, t, meta.path)}
+<main id="main">
+${body}
+</main>
+${footer(l, t)}
+</body>
+</html>
+`;
+
+const sectionHead = (title, lead) => `<div class="section-head"><h2>${esc(title)}</h2>${lead ? `<p class="lead muted">${esc(lead)}</p>` : ''}</div>`;
+
+const home = (l, t) => `<section class="hero wrap" aria-labelledby="hero-title">
+<h1 id="hero-title">${map(t.hero.title, (line) => `<span>${esc(line)} </span>`)}</h1>
+<div class="grid hero-foot">
+<div class="col-6">
+<p class="lead">${esc(t.hero.lead)}</p>
+<div class="actions">
+<a class="btn" href="${url(l, 'pages/start.html')}">${esc(t.ui.start)}</a>
+<a class="btn btn--ghost" href="#initiative">${esc(t.hero.secondary)}</a>
+</div>
+</div>
+<p class="col-4-end muted">${esc(t.hero.note)}</p>
+</div>
+</section>
+
+<section class="section section--alt" id="initiative">
+<div class="wrap">
+<div class="grid">
+<h2 class="col-5">${esc(t.initiative.title)}</h2>
+<div class="col-7-end stack"><p class="statement">${esc(t.initiative.lead)}</p><p class="muted">${esc(t.initiative.body)}</p></div>
+</div>
+<div class="lists">
+<div><h3>${esc(t.initiative.isTitle)}</h3><ul class="is">${map(t.initiative.is, (x) => `<li>${esc(x)}</li>`)}</ul></div>
+<div><h3>${esc(t.initiative.isNotTitle)}</h3><ul class="not">${map(t.initiative.isNot, (x) => `<li>${esc(x)}</li>`)}</ul></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="what-we-do">
+<div class="wrap">
+${sectionHead(t.work.title, t.work.lead)}
+<ul class="index">
+${map(t.work.items, ([name, text]) => `<li><h3>${esc(name)}</h3><p>${esc(text)}</p></li>`)}
+</ul>
+</div>
+</section>
+
+<section class="section" id="how-it-works">
+<div class="wrap grid">
+<div class="col-5 sticky">${sectionHead(t.process.title, t.process.lead)}</div>
+<ol class="steps col-7-end">
+${map(t.process.steps, ([name, text]) => `<li><div><h3>${esc(name)}</h3><p>${esc(text)}</p></div></li>`)}
+</ol>
+</div>
+</section>
+
+<section class="section section--alt" id="ownership">
+<div class="wrap">
+${sectionHead(t.ownership.title, t.ownership.lead)}
+<ul class="handover">${map(t.ownership.items, (x) => `<li>${esc(x)}</li>`)}</ul>
+<div class="control"><h3>${esc(t.ownership.controlTitle)}</h3><p>${esc(t.ownership.control)}</p></div>
+</div>
+</section>
+
+<section class="section" id="projects">
+<div class="wrap">
+${sectionHead(t.projects.title, t.projects.lead)}
+<div class="projects">
+${map(PROJECTS, (domain) => `<article class="project">
+<div class="slot"><strong>${esc(t.ui.placeholder)}</strong><span>${esc(t.projects.shot)}</span></div>
+<h3>${domain.replace(/\./g, '.<wbr>')}</h3>
+<p>${esc(t.projects.desc)}</p>
+<a href="https://${domain}" rel="noopener">${esc(t.projects.visit)}<span class="trap"> ${domain}</span></a>
+</article>`)}
+<article class="project">
+<div class="slot"><strong>${esc(t.ui.placeholder)}</strong><span>${esc(t.projects.more)}</span></div>
+<h3>${esc(t.projects.moreTitle)}</h3>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section section--alt" id="about">
+<div class="wrap grid">
+<div class="col-5"><div class="slot"><strong>${esc(t.ui.placeholder)}</strong><span>${esc(t.about.portrait)}</span></div></div>
+<div class="col-7-end stack">
+<h2>${esc(t.about.title)}</h2>
+<p class="statement">${esc(t.about.lead)}</p>
+${map(t.about.body, (x) => `<p class="muted">${esc(x)}</p>`)}
+</div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="wrap grid">
+<div class="col-5 sticky">${sectionHead(t.faq.title)}</div>
+<div class="faq col-7-end">
+${map(t.faq.items, ([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)}
+</div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="wrap">
+${sectionHead(t.contact.title, t.contact.lead)}
+<a class="mail-link" href="mailto:${EMAIL}">ai@<wbr>dominikphotofficial.lt</a>
+<p class="muted small">${esc(t.contact.privacy)}</p>
+<div class="actions"><a class="btn" href="${url(l, 'pages/start.html')}">${esc(t.ui.start)}</a></div>
+</div>
+</section>`;
+
+function field(t, f, name, { type = 'text', optional = false, hint, options, autocomplete, rows } = {}) {
+  const described = [hint && `${name}-hint`, `${name}-error`].filter(Boolean).join(' ');
+  const limit = (LIMITS[name] ?? LIMITS.answer)[1];
+  const attrs = `id="${name}" name="${name}" aria-describedby="${described}"${optional ? '' : ' required'}${autocomplete ? ` autocomplete="${autocomplete}"` : ''}`;
+  let control;
+  if (options) control = `<select ${attrs}>${map(options, ([v, label, selected]) => `<option value="${v}"${selected ? ' selected' : ''}>${esc(label)}</option>`)}</select>`;
+  else if (rows) control = `<textarea ${attrs} rows="${rows}" maxlength="${limit}"></textarea>`;
+  else control = `<input ${attrs} type="${type}" maxlength="${limit}">`;
+  return `<div class="field">
+<label for="${name}">${esc(f.fields[name])}${optional ? ` <span class="opt">(${esc(f.optional)})</span>` : ''}</label>
+${hint ? `<p class="hint" id="${name}-hint">${esc(hint)}</p>` : ''}
+${control}
+<p class="error" id="${name}-error" hidden></p>
+</div>`;
+}
+
+function start(l, t) {
+  const f = t.form;
+  const choose = ['', f.choose];
+  const panel = (i, content) => `<section data-step="${i}" aria-labelledby="step-${i}"${i ? ' hidden' : ''}>
+<h2 id="step-${i}" tabindex="-1">${esc(f.steps[i])}</h2>
+${content}
+</section>`;
+  const questions = map(QUESTIONS, (q) => {
+    const html = q.type === 'yesno'
+      ? field(t, f, q.id, { optional: true, options: [choose, ...YESNO.map((v) => [v, f.yesno[v]])] })
+      : field(t, f, q.id, { optional: true, rows: 3, hint: q.hint && f.hints[q.id] });
+    return `<div data-question="${q.id}">${html}</div>`;
+  });
+  const { fields, steps, progress, errors, offline, sending, send, edit, empty } = f;
+  const strings = JSON.stringify({ fields, steps, progress, errors, offline, sending, send, edit, empty }).replace(/</g, '\\u003c');
+
+  return `<div class="wrap">
+<div class="form-page">
+<div id="form-intro"><h1>${esc(f.title)}</h1><p class="lead muted">${esc(f.lead)}</p></div>
+<noscript><p class="note">${esc(f.noscript)} <a href="mailto:${EMAIL}">${EMAIL}</a></p></noscript>
+<form id="project-form" novalidate hidden>
+<ol class="progress" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+<p class="muted small" id="step-status" aria-live="polite"></p>
+${panel(0, [
+    field(t, f, 'name', { autocomplete: 'name' }),
+    field(t, f, 'email', { type: 'email', autocomplete: 'email' }),
+    field(t, f, 'language', { options: LANGUAGES.map((x) => [x, LANG_NAMES[x], x === l]) }),
+    `<p class="note small muted">${esc(f.age)}</p>`,
+  ].join('\n'))}
+${panel(1, [
+    field(t, f, 'title'),
+    field(t, f, 'category', { options: [choose, ...CATEGORIES.map((c) => [c, f.categories[c]])] }),
+    field(t, f, 'description', { rows: 7, hint: f.hints.description }),
+  ].join('\n'))}
+${panel(2, questions)}
+${panel(3, `<div id="review"></div>
+<p class="note small muted">${esc(f.notice)} <a href="${url(l, 'pages/privacy.html')}" target="_blank" rel="noopener">${esc(f.privacyLink)}</a></p>
+<div class="field">
+<div class="check"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-error" required><label for="consent">${esc(f.consent)}</label></div>
+<p class="error" id="consent-error" hidden></p>
+</div>`)}
+<div class="trap" aria-hidden="true"><label for="website">${esc(f.honeypot)}</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="alert" id="form-alert" role="alert" tabindex="-1" hidden></div>
+<div class="form-nav">
+<button type="button" class="btn btn--ghost" data-back hidden>${esc(f.back)}</button>
+<button type="submit" class="btn" data-next>${esc(f.next)}</button>
+<button type="submit" class="btn" data-send hidden>${esc(f.send)}</button>
+</div>
+</form>
+<section id="done" class="stack" hidden>
+<h1 tabindex="-1">${esc(f.done.title)}</h1>
+<p class="lead">${esc(f.done.body)}</p>
+<p class="muted">${esc(f.done.reference)}</p>
+<p class="reference"></p>
+<p><a class="btn btn--ghost" href="${url(l, '')}">${esc(f.done.home)}</a></p>
+</section>
+<script type="application/json" id="strings">${strings}</script>
+</div>
+</div>`;
+}
+
+const legal = (t, doc) => `<div class="wrap">
+<article class="doc">
+<h1>${esc(doc.title)}</h1>
+<p class="muted small">${esc(doc.updated)}</p>
+<p class="note">${esc(t.ui.draft)}</p>
+${map(doc.sections, ([h, paragraphs]) => `<h2>${esc(h)}</h2>${map(paragraphs, (p) => `<p>${rich(p)}</p>`)}`)}
+</article>
+</div>`;
+
+function write(file, content) {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, content);
+}
+
+const sitemap = [];
+for (const l of LANGUAGES) {
+  const t = locales[l];
+  const pages = [
+    ['', t.meta.title, t.meta.description, home(l, t)],
+    ['pages/start.html', t.meta.startTitle, t.meta.startDescription, start(l, t)],
+    ['pages/privacy.html', t.meta.privacyTitle, t.meta.privacyDescription, legal(t, t.privacy)],
+    ['pages/terms.html', t.meta.termsTitle, t.meta.termsDescription, legal(t, t.terms)],
+  ];
+  for (const [path, title, description, body] of pages) {
+    write(`public${url(l, path || 'index.html')}`, page(l, t, { path, title, description }, body));
+    sitemap.push(`${SITE}${url(l, path)}`);
+  }
+}
+
+// GitHub Pages serves one 404 page for the whole site, so it offers all three languages.
+write('public/404.html', page('en', locales.en, { path: '', title: locales.en.meta.notFoundTitle, description: locales.en.meta.description, noindex: true },
+  `<div class="wrap not-found">${map(LANGUAGES, (l) => `<div lang="${l}"><h1>${esc(locales[l].notFound.title)}</h1><p><a class="btn btn--ghost" href="${url(l, '')}">${esc(locales[l].notFound.link)}</a></p><br><br></div>`)}</div>`)
+  // Its navigation must point at the real home page, not at anchors on the 404 page.
+  .replace(/href="#(top|about|what-we-do|how-it-works|projects|faq|contact)"/g, 'href="/#$1"'));
+
+write('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${map(sitemap, (u) => `<url><loc>${u}</loc></url>`)}
+</urlset>
+`);
+write('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write('public/manifest.webmanifest', JSON.stringify({
+  name: 'AI Development', short_name: 'AI Dev', start_url: '/', display: 'browser',
+  background_color: '#101010', theme_color: '#101010',
+  icons: [192, 512].map((s) => ({ src: `/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })),
+}, null, 2));
+write('public/CNAME', 'ai.dominikphotofficial.lt\n');
+
+mkdirSync('functions/shared', { recursive: true });
+for (const file of ['schema.js', 'validation.js']) copyFileSync(`public/js/${file}`, `functions/shared/${file}`);
+console.log(`Built ${sitemap.length + 1} pages.`);

@@ -11,9 +11,22 @@ process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const SITE = 'https://ai.dominikphotofficial.lt';
 const EMAIL = 'ai@dominikphotofficial.lt';
 const LANG_NAMES = { en: 'English', lt: 'Lietuvių', ru: 'Русский' };
+const LOGO_SRC = '/assets/aistudio/Generated_Image_December_12__2026_-_2_39PM__1__a70af90e.png';
 const PROJECTS = [
-  { domain: 'azuolynasfilmfestival.lt', image: '/images/project-festival.jpg', num: '01' },
-  { domain: 'corporation.dominikphotofficial.lt', image: '/images/project-corporation.jpg', num: '02' },
+  {
+    domain: 'azuolynasfilmfestival.lt',
+    image: '/assets/aistudio/IMG_7461_f6293504.png',
+    frameClass: 'media-box--16x9 media-box--festival',
+    num: '01',
+    label: 'AISFF · Film Festival',
+  },
+  {
+    domain: 'corporation.dominikphotofficial.lt',
+    image: '/assets/aistudio/IMG_7462_b475bcbf.png',
+    frameClass: 'media-box--4x3 media-box--corp',
+    num: '02',
+    label: 'DP | Corporation',
+  },
 ];
 const locales = Object.fromEntries(
   LANGUAGES.map((l) => [l, JSON.parse(readFileSync(`locales/${l}.json`, 'utf8'))]),
@@ -86,12 +99,12 @@ ${map(LANGUAGES, (x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${ur
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE}/images/og-${l}.png">
-<meta name="theme-color" content="#0e0e0d">
+<meta name="theme-color" content="#f4f5f2">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/fonts/literata-${l === 'ru' ? 'cyrillic' : 'latin'}-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-${l === 'ru' ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${map(['reset', 'variables', 'typography', 'layout', 'components', 'stage', 'responsive'], (n) => `<link rel="stylesheet" href="/css/${n}.css">`)}
 <script>${BOOT}</script>
 <script type="module" src="/js/main.js"></script>
@@ -105,7 +118,7 @@ function header(l, t, path) {
   return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
 <header class="site-header">
 <div class="wrap header-row">
-<a class="wordmark" href="${home}">AI Development</a>
+<a class="wordmark" href="${home}" title="AI Development"><span class="brand-mark" aria-hidden="true"><img src="${LOGO_SRC}" alt=""></span><span>AI WebDev</span></a>
 <button class="nav-toggle btn btn--ghost btn--small" type="button" aria-expanded="false" aria-controls="site-nav" data-open="${esc(t.ui.menu)}" data-close="${esc(t.ui.close)}">${esc(t.ui.menu)}</button>
 <div class="site-nav" id="site-nav">
 <nav aria-label="${esc(t.ui.mainNav)}"><ul class="nav-list">
@@ -124,7 +137,7 @@ ${map(LANGUAGES, (x) => `<li><a href="${url(x, path)}" lang="${x}" hreflang="${x
 
 const footer = (l, t) => `<footer class="site-footer">
 <div class="wrap">
-<p class="footer-sign" aria-hidden="true">AI Development</p>
+<p class="footer-sign" aria-hidden="true"><span class="brand-mark"><img src="${LOGO_SRC}" alt=""></span><span>AI WebDev</span></p>
 <div class="footer-row">
 <p>${esc(t.footer.by)} ${esc(t.footer.nocookies)}</p>
 <nav aria-label="${esc(t.ui.footerNav)}"><ul>
@@ -173,7 +186,7 @@ const home = (l, t) => `<section class="hero wrap" aria-labelledby="hero-title">
 <div class="hero-split">
 <div class="hero-copy">
 <div>
-<p class="hero-kicker">Dominik Šuškevič · AI Development</p>
+<p class="hero-kicker">AI WebDev · Intelligent Web Solutions</p>
 <h1 id="hero-title">${map(t.hero.title, (line) => `<span>${esc(line)} </span>`)}</h1>
 </div>
 <div class="hero-lead-wrap">
@@ -231,7 +244,7 @@ ${map(t.process.steps, ([name, text]) => `<li><div><h3>${esc(name)}</h3><p>${esc
 </div>
 </section>
 
-<section class="section section--light" id="ownership">
+<section class="section section--pine" id="ownership">
 <div class="wrap">
 ${sectionHead(t.ownership.title, t.ownership.lead)}
 <div class="ownership-grid">
@@ -245,9 +258,9 @@ ${sectionHead(t.ownership.title, t.ownership.lead)}
 <div class="wrap">
 ${sectionHead(t.projects.title, t.projects.lead)}
 <div class="projects">
-${map(PROJECTS, ({ domain, image, num }) => `<article class="project">
-<figure><div class="media-box media-box--4x3"><img src="${image}" alt="${esc(domain)}" referrerpolicy="no-referrer" loading="lazy"></div></figure>
-<div class="project-meta"><span>${num}</span><span aria-hidden="true">·</span><span>${domain}</span></div>
+${map(PROJECTS, ({ domain, image, frameClass, num, label }) => `<article class="project">
+<figure><div class="media-box ${frameClass}"><img src="${image}" alt="${esc(label)} — ${esc(domain)}" referrerpolicy="no-referrer" loading="lazy"></div></figure>
+<div class="project-meta"><span>${num}</span><span aria-hidden="true">·</span><span>${esc(label)}</span></div>
 <h3>${domain.replace(/\./g, '.<wbr>')}</h3>
 <p>${esc(t.projects.desc)}</p>
 <a class="project-link" href="https://${domain}" rel="noopener">${esc(t.projects.visit)} <span aria-hidden="true">↗</span><span class="trap"> ${domain}</span></a>
@@ -274,6 +287,10 @@ ${map(PROJECTS, ({ domain, image, num }) => `<article class="project">
 <h2>${esc(t.about.title)}</h2>
 <p class="statement">${esc(t.about.lead)}</p>
 ${map(t.about.body, (x) => `<p class="muted">${esc(x)}</p>`)}
+<div class="about-logo-lockup">
+<div class="about-logo-frame"><img src="${LOGO_SRC}" alt="AI WebDev — Intelligent Web Solutions" referrerpolicy="no-referrer" loading="lazy"></div>
+<div class="small muted"><strong class="brand-title">AI WebDev</strong><br>Intelligent Web Solutions</div>
+</div>
 </div>
 </div>
 </section>
@@ -425,8 +442,8 @@ ${map(sitemap, (u) => `<url><loc>${u}</loc></url>`)}
 `);
 write('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('public/manifest.webmanifest', JSON.stringify({
-  name: 'AI Development', short_name: 'AI Dev', start_url: '/', display: 'browser',
-  background_color: '#0e0e0d', theme_color: '#0e0e0d',
+  name: 'AI WebDev', short_name: 'AI WebDev', start_url: '/', display: 'browser',
+  background_color: '#f4f5f2', theme_color: '#13312a',
   icons: [192, 512].map((s) => ({ src: `/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })),
 }, null, 2));
 write('public/CNAME', 'ai.dominikphotofficial.lt\n');

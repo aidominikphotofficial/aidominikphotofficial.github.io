@@ -1,10 +1,10 @@
 {
-  "name": "AI Development",
-  "short_name": "AI Dev",
+  "name": "AI WebDev",
+  "short_name": "AI WebDev",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0e0e0d",
-  "theme_color": "#0e0e0d",
+  "background_color": "#f4f5f2",
+  "theme_color": "#13312a",
   "icons": [
     {
       "src": "/icons/icon-192.png",

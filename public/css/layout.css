@@ -1,4 +1,4 @@
-html { background: var(--bg); color: var(--text); color-scheme: dark; scroll-padding-top: 5rem; }
+html { background: var(--bg); color: var(--text); color-scheme: light; scroll-padding-top: 5rem; }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }

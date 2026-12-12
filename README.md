@@ -7,6 +7,7 @@ No framework, no frontend dependencies, no cookies, no analytics.
 
 | Path | What it is |
 |---|---|
+| `STRUCTURE_RU.md` | Folder-by-folder explanation in Russian. |
 | `locales/*.json` | All page text. Edit here. |
 | `src/build.mjs` | Page templates. Turns the text into HTML. |
 | `public/` | The website. Everything here is published. HTML files are generated: do not edit them by hand. |

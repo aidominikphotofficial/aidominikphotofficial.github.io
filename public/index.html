@@ -31,12 +31,13 @@
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/reset.css">
 <link rel="stylesheet" href="/css/variables.css">
 <link rel="stylesheet" href="/css/typography.css">
 <link rel="stylesheet" href="/css/layout.css">
 <link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/stage.css">
 <link rel="stylesheet" href="/css/responsive.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="/js/main.js"></script>
@@ -118,10 +119,35 @@
 </div>
 </section>
 
-<section class="section" id="how-it-works">
-<div class="wrap grid">
-<div class="col-5 sticky"><div class="section-head"><h2>How it works</h2><p class="lead muted">Seven steps, from a first thought to a website you own.</p></div></div>
-<ol class="steps col-7-end">
+<section class="section process" id="how-it-works">
+<div class="wrap">
+<div class="section-head"><h2>How it works</h2><p class="lead muted">Seven steps, from a first thought to a website you own.</p></div>
+<div class="process-grid">
+<figure class="stage-wrap">
+<div class="stage" data-stage="7" aria-hidden="true">
+<div class="win"><div class="win-bar"><i></i><i></i><i></i><span>yourname.lt</span></div><div class="mini">
+<div class="m m-nav"><i></i><i></i><i></i></div>
+<div class="m m-title">Your project</div>
+<div class="m m-text"><i></i><i></i><i></i></div>
+<div class="m m-image"></div>
+<div class="m m-cols"><i></i><i></i><i></i></div>
+<div class="m m-button"></div>
+</div></div>
+<div class="phone"><div class="mini">
+<div class="m m-nav"><i></i><i></i><i></i></div>
+<div class="m m-title">Your project</div>
+<div class="m m-text"><i></i><i></i><i></i></div>
+<div class="m m-image"></div>
+<div class="m m-cols"><i></i><i></i><i></i></div>
+<div class="m m-button"></div>
+</div></div>
+<p class="idea">I have an idea…</p>
+<p class="pin">✓</p>
+<p class="owned">Yours</p>
+</div>
+<figcaption class="small muted">Illustration: how an idea turns into a website.</figcaption>
+</figure>
+<ol class="steps">
 <li><div><h3>Share your idea</h3><p>It can be rough. A few honest sentences are enough to begin.</p></div></li>
 <li><div><h3>Submit your project description</h3><p>Use the project form. Most questions are optional.</p></div></li>
 <li><div><h3>Your idea is individually reviewed</h3><p>Dominik reads it himself and considers scope, feasibility and available time.</p></div></li>
@@ -131,9 +157,10 @@
 <li><div><h3>Receive ownership and access</h3><p>The code, files, instructions and account access are handed over to you.</p></div></li>
 </ol>
 </div>
+</div>
 </section>
 
-<section class="section section--alt" id="ownership">
+<section class="section section--light" id="ownership">
 <div class="wrap">
 <div class="section-head"><h2>In the end, it is yours.</h2><p class="lead muted">A handover may include the following, depending on what the project needs.</p></div>
 <ul class="handover"><li>A dedicated email address</li>
@@ -153,19 +180,19 @@
 <div class="section-head"><h2>Selected projects</h2><p class="lead muted">Only real work appears here. Descriptions and images will be added once the material is ready.</p></div>
 <div class="projects">
 <article class="project">
-<div class="slot"><strong>Placeholder</strong><span>Screenshot to be added</span></div>
+<div class="slot"><span class="slot-tag">Placeholder</span><span class="slot-art" aria-hidden="true">azuolynasfilmfestival</span><span class="slot-note">Screenshot to be added</span></div>
 <h3>azuolynasfilmfestival.<wbr>lt</h3>
 <p>Project description and Dominik’s role to be added.</p>
 <a href="https://azuolynasfilmfestival.lt" rel="noopener">Visit website<span class="trap"> azuolynasfilmfestival.lt</span></a>
 </article>
 <article class="project">
-<div class="slot"><strong>Placeholder</strong><span>Screenshot to be added</span></div>
+<div class="slot"><span class="slot-tag">Placeholder</span><span class="slot-art" aria-hidden="true">corporation</span><span class="slot-note">Screenshot to be added</span></div>
 <h3>corporation.<wbr>dominikphotofficial.<wbr>lt</h3>
 <p>Project description and Dominik’s role to be added.</p>
 <a href="https://corporation.dominikphotofficial.lt" rel="noopener">Visit website<span class="trap"> corporation.dominikphotofficial.lt</span></a>
 </article>
 <article class="project">
-<div class="slot"><strong>Placeholder</strong><span>Other work by Dominik Šuškevič will be listed here.</span></div>
+<div class="slot"><span class="slot-tag">Placeholder</span><span class="slot-art" aria-hidden="true">+</span><span class="slot-note">Other work by Dominik Šuškevič will be listed here.</span></div>
 <h3>Further projects</h3>
 </article>
 </div>
@@ -174,7 +201,7 @@
 
 <section class="section section--alt" id="about">
 <div class="wrap grid">
-<div class="col-5"><div class="slot"><strong>Placeholder</strong><span>Portrait of Dominik to be added</span></div></div>
+<div class="col-5"><div class="slot slot--portrait"><span class="slot-tag">Placeholder</span><span class="slot-art" aria-hidden="true">DŠ</span><span class="slot-note">Portrait of Dominik to be added</span></div></div>
 <div class="col-7-end stack">
 <h2>About</h2>
 <p class="statement">I’m Dominik Šuškevič, and AI Development is my independent initiative.</p>
@@ -212,7 +239,8 @@
 </section>
 </main>
 <footer class="site-footer">
-<div class="wrap">
+<p class="giant wrap" aria-hidden="true">AI Development</p>
+<div class="wrap footer-row">
 <p>An independent initiative by Dominik Šuškevič. No cookies, no analytics, no tracking.</p>
 <nav aria-label="Legal"><ul>
 <li><a href="/pages/privacy.html">Privacy Policy</a></li>

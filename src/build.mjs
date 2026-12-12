@@ -88,8 +88,8 @@ ${map(LANGUAGES, (x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${ur
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/fonts/literata-${l === 'ru' ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-${map(['reset', 'variables', 'typography', 'layout', 'components', 'responsive'], (n) => `<link rel="stylesheet" href="/css/${n}.css">`)}
+<link rel="preload" href="/fonts/literata-${l === 'ru' ? 'cyrillic' : 'latin'}-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+${map(['reset', 'variables', 'typography', 'layout', 'components', 'stage', 'responsive'], (n) => `<link rel="stylesheet" href="/css/${n}.css">`)}
 <script>${BOOT}</script>
 <script type="module" src="/js/main.js"></script>
 ${path === '' ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
@@ -118,7 +118,8 @@ ${map(LANGUAGES, (x) => `<li><a href="${url(x, path)}" lang="${x}" hreflang="${x
 }
 
 const footer = (l, t) => `<footer class="site-footer">
-<div class="wrap">
+<p class="giant wrap" aria-hidden="true">AI Development</p>
+<div class="wrap footer-row">
 <p>${esc(t.footer.by)} ${esc(t.footer.nocookies)}</p>
 <nav aria-label="${esc(t.ui.footerNav)}"><ul>
 <li><a href="${url(l, 'pages/privacy.html')}">${esc(t.footer.privacy)}</a></li>
@@ -141,6 +142,24 @@ ${footer(l, t)}
 `;
 
 const sectionHead = (title, lead) => `<div class="section-head"><h2>${esc(title)}</h2>${lead ? `<p class="lead muted">${esc(lead)}</p>` : ''}</div>`;
+
+// One small page drawn in seven states. CSS does the drawing; process.js picks the state.
+const miniPage = (t) => `<div class="mini">
+<div class="m m-nav"><i></i><i></i><i></i></div>
+<div class="m m-title">${esc(t.stage.name)}</div>
+<div class="m m-text"><i></i><i></i><i></i></div>
+<div class="m m-image"></div>
+<div class="m m-cols"><i></i><i></i><i></i></div>
+<div class="m m-button"></div>
+</div>`;
+
+const stage = (t) => `<div class="stage" data-stage="7" aria-hidden="true">
+<div class="win"><div class="win-bar"><i></i><i></i><i></i><span>${esc(t.stage.domain)}</span></div>${miniPage(t)}</div>
+<div class="phone">${miniPage(t)}</div>
+<p class="idea">${esc(t.stage.idea)}</p>
+<p class="pin">✓</p>
+<p class="owned">${esc(t.stage.owned)}</p>
+</div>`;
 
 const home = (l, t) => `<section class="hero wrap" aria-labelledby="hero-title">
 <h1 id="hero-title">${map(t.hero.title, (line) => `<span>${esc(line)} </span>`)}</h1>
@@ -178,16 +197,22 @@ ${map(t.work.items, ([name, text]) => `<li><h3>${esc(name)}</h3><p>${esc(text)}<
 </div>
 </section>
 
-<section class="section" id="how-it-works">
-<div class="wrap grid">
-<div class="col-5 sticky">${sectionHead(t.process.title, t.process.lead)}</div>
-<ol class="steps col-7-end">
+<section class="section process" id="how-it-works">
+<div class="wrap">
+${sectionHead(t.process.title, t.process.lead)}
+<div class="process-grid">
+<figure class="stage-wrap">
+${stage(t)}
+<figcaption class="small muted">${esc(t.stage.caption)}</figcaption>
+</figure>
+<ol class="steps">
 ${map(t.process.steps, ([name, text]) => `<li><div><h3>${esc(name)}</h3><p>${esc(text)}</p></div></li>`)}
 </ol>
 </div>
+</div>
 </section>
 
-<section class="section section--alt" id="ownership">
+<section class="section section--light" id="ownership">
 <div class="wrap">
 ${sectionHead(t.ownership.title, t.ownership.lead)}
 <ul class="handover">${map(t.ownership.items, (x) => `<li>${esc(x)}</li>`)}</ul>
@@ -200,13 +225,13 @@ ${sectionHead(t.ownership.title, t.ownership.lead)}
 ${sectionHead(t.projects.title, t.projects.lead)}
 <div class="projects">
 ${map(PROJECTS, (domain) => `<article class="project">
-<div class="slot"><strong>${esc(t.ui.placeholder)}</strong><span>${esc(t.projects.shot)}</span></div>
+<div class="slot"><span class="slot-tag">${esc(t.ui.placeholder)}</span><span class="slot-art" aria-hidden="true">${domain.split('.')[0]}</span><span class="slot-note">${esc(t.projects.shot)}</span></div>
 <h3>${domain.replace(/\./g, '.<wbr>')}</h3>
 <p>${esc(t.projects.desc)}</p>
 <a href="https://${domain}" rel="noopener">${esc(t.projects.visit)}<span class="trap"> ${domain}</span></a>
 </article>`)}
 <article class="project">
-<div class="slot"><strong>${esc(t.ui.placeholder)}</strong><span>${esc(t.projects.more)}</span></div>
+<div class="slot"><span class="slot-tag">${esc(t.ui.placeholder)}</span><span class="slot-art" aria-hidden="true">+</span><span class="slot-note">${esc(t.projects.more)}</span></div>
 <h3>${esc(t.projects.moreTitle)}</h3>
 </article>
 </div>
@@ -215,7 +240,7 @@ ${map(PROJECTS, (domain) => `<article class="project">
 
 <section class="section section--alt" id="about">
 <div class="wrap grid">
-<div class="col-5"><div class="slot"><strong>${esc(t.ui.placeholder)}</strong><span>${esc(t.about.portrait)}</span></div></div>
+<div class="col-5"><div class="slot slot--portrait"><span class="slot-tag">${esc(t.ui.placeholder)}</span><span class="slot-art" aria-hidden="true">DŠ</span><span class="slot-note">${esc(t.about.portrait)}</span></div></div>
 <div class="col-7-end stack">
 <h2>${esc(t.about.title)}</h2>
 <p class="statement">${esc(t.about.lead)}</p>

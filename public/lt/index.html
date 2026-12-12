@@ -31,12 +31,13 @@
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/reset.css">
 <link rel="stylesheet" href="/css/variables.css">
 <link rel="stylesheet" href="/css/typography.css">
 <link rel="stylesheet" href="/css/layout.css">
 <link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/stage.css">
 <link rel="stylesheet" href="/css/responsive.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="/js/main.js"></script>
@@ -118,10 +119,35 @@
 </div>
 </section>
 
-<section class="section" id="how-it-works">
-<div class="wrap grid">
-<div class="col-5 sticky"><div class="section-head"><h2>Kaip tai vyksta</h2><p class="lead muted">Septyni žingsniai nuo pirmos minties iki jums priklausančios svetainės.</p></div></div>
-<ol class="steps col-7-end">
+<section class="section process" id="how-it-works">
+<div class="wrap">
+<div class="section-head"><h2>Kaip tai vyksta</h2><p class="lead muted">Septyni žingsniai nuo pirmos minties iki jums priklausančios svetainės.</p></div>
+<div class="process-grid">
+<figure class="stage-wrap">
+<div class="stage" data-stage="7" aria-hidden="true">
+<div class="win"><div class="win-bar"><i></i><i></i><i></i><span>jusuvardas.lt</span></div><div class="mini">
+<div class="m m-nav"><i></i><i></i><i></i></div>
+<div class="m m-title">Jūsų projektas</div>
+<div class="m m-text"><i></i><i></i><i></i></div>
+<div class="m m-image"></div>
+<div class="m m-cols"><i></i><i></i><i></i></div>
+<div class="m m-button"></div>
+</div></div>
+<div class="phone"><div class="mini">
+<div class="m m-nav"><i></i><i></i><i></i></div>
+<div class="m m-title">Jūsų projektas</div>
+<div class="m m-text"><i></i><i></i><i></i></div>
+<div class="m m-image"></div>
+<div class="m m-cols"><i></i><i></i><i></i></div>
+<div class="m m-button"></div>
+</div></div>
+<p class="idea">Turiu idėją…</p>
+<p class="pin">✓</p>
+<p class="owned">Jūsų</p>
+</div>
+<figcaption class="small muted">Iliustracija: kaip idėja virsta svetaine.</figcaption>
+</figure>
+<ol class="steps">
 <li><div><h3>Pasidalykite idėja</h3><p>Ji gali būti dar neišbaigta. Pradžiai užtenka kelių nuoširdžių sakinių.</p></div></li>
 <li><div><h3>Pateikite projekto aprašymą</h3><p>Užpildykite projekto formą. Dauguma klausimų neprivalomi.</p></div></li>
 <li><div><h3>Idėja įvertinama atskirai</h3><p>Dominik ją perskaito pats ir įvertina apimtį, įgyvendinamumą ir turimą laiką.</p></div></li>
@@ -131,9 +157,10 @@
 <li><div><h3>Gaunate nuosavybę ir prieigą</h3><p>Jums perduodamas kodas, failai, instrukcijos ir prieiga prie paskyrų.</p></div></li>
 </ol>
 </div>
+</div>
 </section>
 
-<section class="section section--alt" id="ownership">
+<section class="section section--light" id="ownership">
 <div class="wrap">
 <div class="section-head"><h2>Galiausiai viskas priklauso jums.</h2><p class="lead muted">Atsižvelgiant į projekto poreikius, perduodama gali būti:</p></div>
 <ul class="handover"><li>Atskiras el. pašto adresas</li>
@@ -153,19 +180,19 @@
 <div class="section-head"><h2>Atrinkti projektai</h2><p class="lead muted">Čia rodomi tik tikri darbai. Aprašymai ir vaizdai bus pridėti, kai bus parengta medžiaga.</p></div>
 <div class="projects">
 <article class="project">
-<div class="slot"><strong>Vietos rezervas</strong><span>Čia bus ekrano nuotrauka</span></div>
+<div class="slot"><span class="slot-tag">Vietos rezervas</span><span class="slot-art" aria-hidden="true">azuolynasfilmfestival</span><span class="slot-note">Čia bus ekrano nuotrauka</span></div>
 <h3>azuolynasfilmfestival.<wbr>lt</h3>
 <p>Čia bus projekto aprašymas ir Dominik vaidmuo jame.</p>
 <a href="https://azuolynasfilmfestival.lt" rel="noopener">Aplankyti svetainę<span class="trap"> azuolynasfilmfestival.lt</span></a>
 </article>
 <article class="project">
-<div class="slot"><strong>Vietos rezervas</strong><span>Čia bus ekrano nuotrauka</span></div>
+<div class="slot"><span class="slot-tag">Vietos rezervas</span><span class="slot-art" aria-hidden="true">corporation</span><span class="slot-note">Čia bus ekrano nuotrauka</span></div>
 <h3>corporation.<wbr>dominikphotofficial.<wbr>lt</h3>
 <p>Čia bus projekto aprašymas ir Dominik vaidmuo jame.</p>
 <a href="https://corporation.dominikphotofficial.lt" rel="noopener">Aplankyti svetainę<span class="trap"> corporation.dominikphotofficial.lt</span></a>
 </article>
 <article class="project">
-<div class="slot"><strong>Vietos rezervas</strong><span>Čia bus pateikti kiti Dominik Šuškevič darbai.</span></div>
+<div class="slot"><span class="slot-tag">Vietos rezervas</span><span class="slot-art" aria-hidden="true">+</span><span class="slot-note">Čia bus pateikti kiti Dominik Šuškevič darbai.</span></div>
 <h3>Kiti projektai</h3>
 </article>
 </div>
@@ -174,7 +201,7 @@
 
 <section class="section section--alt" id="about">
 <div class="wrap grid">
-<div class="col-5"><div class="slot"><strong>Vietos rezervas</strong><span>Čia bus Dominik portretas</span></div></div>
+<div class="col-5"><div class="slot slot--portrait"><span class="slot-tag">Vietos rezervas</span><span class="slot-art" aria-hidden="true">DŠ</span><span class="slot-note">Čia bus Dominik portretas</span></div></div>
 <div class="col-7-end stack">
 <h2>Apie</h2>
 <p class="statement">Esu Dominik Šuškevič, o AI Development – mano nepriklausoma iniciatyva.</p>
@@ -212,7 +239,8 @@
 </section>
 </main>
 <footer class="site-footer">
-<div class="wrap">
+<p class="giant wrap" aria-hidden="true">AI Development</p>
+<div class="wrap footer-row">
 <p>Nepriklausoma iniciatyva. Autorius – Dominik Šuškevič. Jokių slapukų, analitikos ar sekimo.</p>
 <nav aria-label="Teisinė informacija"><ul>
 <li><a href="/lt/pages/privacy.html">Privatumo politika</a></li>

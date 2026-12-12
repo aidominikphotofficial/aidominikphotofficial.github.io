@@ -32,3 +32,18 @@
   html { scroll-behavior: smooth; }
   .btn, a { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
 }
+
+@media (min-width: 64em) {
+  .form-page { max-width: var(--max); padding-inline: 0; }
+  #project-form, #form-intro, #done, .form-page noscript { max-width: 46rem; margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span { animation: set-line 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+  .hero h1 span:nth-child(2) { animation-delay: 0.14s; }
+  .hero h1 span:nth-child(3) { animation-delay: 0.28s; }
+}
+@keyframes set-line {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(0.3em); }
+  to { clip-path: inset(-25% -5% -25% -5%); transform: none; }
+}

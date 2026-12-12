@@ -1,0 +1,8 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; color: inherit; }
+ul[class], ol[class] { list-style: none; }
+h1, h2, h3, p, a, dd, label { overflow-wrap: break-word; }
+[hidden] { display: none !important; }

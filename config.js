@@ -1,0 +1,5 @@
+// Public configuration only. Never put keys or secrets in this file.
+// Paste the URL printed by `firebase deploy` for the submitProject function, then commit.
+// While it is empty the form says that online sending is off and offers an email draft.
+export const SUBMIT_ENDPOINT = '';
+export const CONTACT_EMAIL = 'ai@dominikphotofficial.lt';

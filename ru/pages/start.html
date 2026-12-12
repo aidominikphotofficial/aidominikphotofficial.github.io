@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="Начать проект — AI Development">
 <meta name="twitter:description" content="Опишите идею своего сайта. Каждая заявка рассматривается отдельно.">
 <meta name="twitter:image" content="https://ai.dominikphotofficial.lt/images/og-ru.png">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#0e0e0d">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -51,14 +51,13 @@
 <button class="nav-toggle btn btn--ghost btn--small" type="button" aria-expanded="false" aria-controls="site-nav" data-open="Меню" data-close="Закрыть">Меню</button>
 <div class="site-nav" id="site-nav">
 <nav aria-label="Основная"><ul class="nav-list">
-<li><a href="/ru/#top">Главная</a></li>
 <li><a href="/ru/#about">О проекте</a></li>
 <li><a href="/ru/#what-we-do">Что мы делаем</a></li>
 <li><a href="/ru/#how-it-works">Как это работает</a></li>
 <li><a href="/ru/#projects">Избранные проекты</a></li>
 <li><a href="/ru/#faq">Вопросы</a></li>
-<li><a href="/ru/#contact">Контакты</a></li>
 </ul></nav>
+<div class="header-actions">
 <nav aria-label="Язык"><ul class="lang">
 <li><a href="/pages/start.html" lang="en" hreflang="en" title="English">EN</a></li>
 <li><a href="/lt/pages/start.html" lang="lt" hreflang="lt" title="Lietuvių">LT</a></li>
@@ -67,14 +66,20 @@
 <a class="btn btn--small" href="/ru/pages/start.html">Начать проект</a>
 </div>
 </div>
+</div>
 </header>
 <main id="main">
 <div class="wrap">
 <div class="form-page">
+<a class="crumb" href="/ru/">← Главная</a>
 <div id="form-intro"><h1>Расскажите о своей идее</h1><p class="lead muted">Четыре коротких шага. Поля с пометкой «необязательно» можно оставить пустыми.</p></div>
 <noscript><p class="note">Форме нужен JavaScript. Идею можно описать и по почте: <a href="mailto:ai@dominikphotofficial.lt">ai@dominikphotofficial.lt</a></p></noscript>
 <form id="project-form" novalidate hidden>
 <ol class="progress" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+<div class="step-labels" aria-hidden="true"><span class="current">01 · О вас</span>
+<span>02 · Ваш проект</span>
+<span>03 · Несколько деталей</span>
+<span>04 · Проверка и отправка</span></div>
 <p class="muted small" id="step-status" aria-live="polite"></p>
 <section data-step="0" aria-labelledby="step-0">
 <h2 id="step-0" tabindex="-1">О вас</h2>
@@ -244,13 +249,16 @@
 </div>
 </main>
 <footer class="site-footer">
-<p class="giant wrap" aria-hidden="true">AI Development</p>
-<div class="wrap footer-row">
+<div class="wrap">
+<p class="footer-sign" aria-hidden="true">AI Development</p>
+<div class="footer-row">
 <p>Независимая инициатива. Автор — Dominik Šuškevič. Без cookie, аналитики и слежки.</p>
 <nav aria-label="Правовая информация"><ul>
 <li><a href="/ru/pages/privacy.html">Политика конфиденциальности</a></li>
 <li><a href="/ru/pages/terms.html">Условия использования</a></li>
+<li><a href="mailto:ai@dominikphotofficial.lt">ai@dominikphotofficial.lt</a></li>
 </ul></nav>
+</div>
 </div>
 </footer>
 </body>

@@ -11,7 +11,10 @@ process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const SITE = 'https://ai.dominikphotofficial.lt';
 const EMAIL = 'ai@dominikphotofficial.lt';
 const LANG_NAMES = { en: 'English', lt: 'Lietuvių', ru: 'Русский' };
-const PROJECTS = ['azuolynasfilmfestival.lt', 'corporation.dominikphotofficial.lt'];
+const PROJECTS = [
+  { domain: 'azuolynasfilmfestival.lt', image: '/images/project-festival.jpg', num: '01' },
+  { domain: 'corporation.dominikphotofficial.lt', image: '/images/project-corporation.jpg', num: '02' },
+];
 const locales = Object.fromEntries(
   LANGUAGES.map((l) => [l, JSON.parse(readFileSync(`locales/${l}.json`, 'utf8'))]),
 );
@@ -83,7 +86,7 @@ ${map(LANGUAGES, (x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${ur
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE}/images/og-${l}.png">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#0e0e0d">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -98,7 +101,7 @@ ${path === '' ? `<script type="application/ld+json">${JSON.stringify(ld)}</scrip
 
 function header(l, t, path) {
   const home = url(l, '');
-  const nav = [['top', 'home'], ['about', 'about'], ['what-we-do', 'work'], ['how-it-works', 'process'], ['projects', 'projects'], ['faq', 'faq'], ['contact', 'contact']];
+  const nav = [['about', 'about'], ['what-we-do', 'work'], ['how-it-works', 'process'], ['projects', 'projects'], ['faq', 'faq']];
   return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
 <header class="site-header">
 <div class="wrap header-row">
@@ -108,23 +111,28 @@ function header(l, t, path) {
 <nav aria-label="${esc(t.ui.mainNav)}"><ul class="nav-list">
 ${map(nav, ([id, key]) => `<li><a href="${path === '' ? '' : home}#${id}">${esc(t.nav[key])}</a></li>`)}
 </ul></nav>
+<div class="header-actions">
 <nav aria-label="${esc(t.ui.language)}"><ul class="lang">
 ${map(LANGUAGES, (x) => `<li><a href="${url(x, path)}" lang="${x}" hreflang="${x}" title="${LANG_NAMES[x]}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a></li>`)}
 </ul></nav>
 <a class="btn btn--small" href="${url(l, 'pages/start.html')}">${esc(t.ui.start)}</a>
 </div>
 </div>
+</div>
 </header>`;
 }
 
 const footer = (l, t) => `<footer class="site-footer">
-<p class="giant wrap" aria-hidden="true">AI Development</p>
-<div class="wrap footer-row">
+<div class="wrap">
+<p class="footer-sign" aria-hidden="true">AI Development</p>
+<div class="footer-row">
 <p>${esc(t.footer.by)} ${esc(t.footer.nocookies)}</p>
 <nav aria-label="${esc(t.ui.footerNav)}"><ul>
 <li><a href="${url(l, 'pages/privacy.html')}">${esc(t.footer.privacy)}</a></li>
 <li><a href="${url(l, 'pages/terms.html')}">${esc(t.footer.terms)}</a></li>
+<li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
 </ul></nav>
+</div>
 </div>
 </footer>`;
 
@@ -162,17 +170,28 @@ const stage = (t) => `<div class="stage" data-stage="7" aria-hidden="true">
 </div>`;
 
 const home = (l, t) => `<section class="hero wrap" aria-labelledby="hero-title">
+<div class="hero-split">
+<div class="hero-copy">
+<div>
+<p class="hero-kicker">Dominik Šuškevič · AI Development</p>
 <h1 id="hero-title">${map(t.hero.title, (line) => `<span>${esc(line)} </span>`)}</h1>
-<div class="grid hero-foot">
-<div class="col-6">
+</div>
+<div class="hero-lead-wrap">
 <p class="lead">${esc(t.hero.lead)}</p>
 <div class="actions">
 <a class="btn" href="${url(l, 'pages/start.html')}">${esc(t.ui.start)}</a>
 <a class="btn btn--ghost" href="#initiative">${esc(t.hero.secondary)}</a>
 </div>
 </div>
-<p class="col-4-end muted">${esc(t.hero.note)}</p>
 </div>
+<figure class="hero-frame">
+<div class="media-box"><img src="/images/hero-studio.jpg" alt="${esc(t.hero.title.join(' '))}" referrerpolicy="no-referrer"></div>
+<figcaption class="hero-note">${esc(t.hero.note)}</figcaption>
+</figure>
+</div>
+<ul class="hero-ledger" aria-label="${esc(t.initiative.isTitle)}">
+${map(t.initiative.is.slice(0, 3), (item, i) => `<li><span class="ledger-num">0${i + 1}</span><strong>${esc(item)}</strong></li>`)}
+</ul>
 </section>
 
 <section class="section section--alt" id="initiative">
@@ -192,7 +211,7 @@ const home = (l, t) => `<section class="hero wrap" aria-labelledby="hero-title">
 <div class="wrap">
 ${sectionHead(t.work.title, t.work.lead)}
 <ul class="index">
-${map(t.work.items, ([name, text]) => `<li><h3>${esc(name)}</h3><p>${esc(text)}</p></li>`)}
+${map(t.work.items, ([name, text]) => `<li><div class="index-head"><h3>${esc(name)}</h3></div><p>${esc(text)}</p></li>`)}
 </ul>
 </div>
 </section>
@@ -215,8 +234,10 @@ ${map(t.process.steps, ([name, text]) => `<li><div><h3>${esc(name)}</h3><p>${esc
 <section class="section section--light" id="ownership">
 <div class="wrap">
 ${sectionHead(t.ownership.title, t.ownership.lead)}
+<div class="ownership-grid">
 <ul class="handover">${map(t.ownership.items, (x) => `<li>${esc(x)}</li>`)}</ul>
 <div class="control"><h3>${esc(t.ownership.controlTitle)}</h3><p>${esc(t.ownership.control)}</p></div>
+</div>
 </div>
 </section>
 
@@ -224,15 +245,19 @@ ${sectionHead(t.ownership.title, t.ownership.lead)}
 <div class="wrap">
 ${sectionHead(t.projects.title, t.projects.lead)}
 <div class="projects">
-${map(PROJECTS, (domain) => `<article class="project">
-<div class="slot"><span class="slot-tag">${esc(t.ui.placeholder)}</span><span class="slot-art" aria-hidden="true">${domain.split('.')[0]}</span><span class="slot-note">${esc(t.projects.shot)}</span></div>
+${map(PROJECTS, ({ domain, image, num }) => `<article class="project">
+<figure><div class="media-box media-box--4x3"><img src="${image}" alt="${esc(domain)}" referrerpolicy="no-referrer" loading="lazy"></div></figure>
+<div class="project-meta"><span>${num}</span><span aria-hidden="true">·</span><span>${domain}</span></div>
 <h3>${domain.replace(/\./g, '.<wbr>')}</h3>
 <p>${esc(t.projects.desc)}</p>
-<a href="https://${domain}" rel="noopener">${esc(t.projects.visit)}<span class="trap"> ${domain}</span></a>
+<a class="project-link" href="https://${domain}" rel="noopener">${esc(t.projects.visit)} <span aria-hidden="true">↗</span><span class="trap"> ${domain}</span></a>
 </article>`)}
-<article class="project">
-<div class="slot"><span class="slot-tag">${esc(t.ui.placeholder)}</span><span class="slot-art" aria-hidden="true">+</span><span class="slot-note">${esc(t.projects.more)}</span></div>
+<article class="project-archive">
+<div>
 <h3>${esc(t.projects.moreTitle)}</h3>
+<p class="muted">${esc(t.projects.more)}</p>
+</div>
+<a class="btn btn--ghost btn--small" href="${url(l, 'pages/start.html')}">${esc(t.ui.start)}</a>
 </article>
 </div>
 </div>
@@ -240,7 +265,11 @@ ${map(PROJECTS, (domain) => `<article class="project">
 
 <section class="section section--alt" id="about">
 <div class="wrap grid">
-<div class="col-5"><div class="slot slot--portrait"><span class="slot-tag">${esc(t.ui.placeholder)}</span><span class="slot-art" aria-hidden="true">DŠ</span><span class="slot-note">${esc(t.about.portrait)}</span></div></div>
+<div class="col-5">
+<figure class="hero-frame">
+<div class="media-box media-box--portrait"><img src="/images/about-studio.jpg" alt="Dominik Šuškevič" referrerpolicy="no-referrer" loading="lazy"></div>
+</figure>
+</div>
 <div class="col-7-end stack">
 <h2>${esc(t.about.title)}</h2>
 <p class="statement">${esc(t.about.lead)}</p>
@@ -301,10 +330,12 @@ ${content}
 
   return `<div class="wrap">
 <div class="form-page">
+<a class="crumb" href="${url(l, '')}">← ${esc(t.nav.home)}</a>
 <div id="form-intro"><h1>${esc(f.title)}</h1><p class="lead muted">${esc(f.lead)}</p></div>
 <noscript><p class="note">${esc(f.noscript)} <a href="mailto:${EMAIL}">${EMAIL}</a></p></noscript>
 <form id="project-form" novalidate hidden>
 <ol class="progress" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+<div class="step-labels" aria-hidden="true">${map(f.steps, (label, i) => `<span${i === 0 ? ' class="current"' : ''}>0${i + 1} · ${esc(label)}</span>`)}</div>
 <p class="muted small" id="step-status" aria-live="polite"></p>
 ${panel(0, [
     field(t, f, 'name', { autocomplete: 'name' }),
@@ -344,13 +375,21 @@ ${panel(3, `<div id="review"></div>
 </div>`;
 }
 
-const legal = (t, doc) => `<div class="wrap">
+const legal = (l, t, doc) => `<div class="wrap doc-wrap">
+<a class="crumb" href="${url(l, '')}">← ${esc(t.nav.home)}</a>
+<div class="doc-grid">
+<nav class="doc-toc" aria-label="${esc(doc.title)}">
+<ol>
+${map(doc.sections, ([h], i) => `<li><a href="#sec-${i + 1}">${esc(h)}</a></li>`)}
+</ol>
+</nav>
 <article class="doc">
 <h1>${esc(doc.title)}</h1>
 <p class="muted small">${esc(doc.updated)}</p>
 <p class="note">${esc(t.ui.draft)}</p>
-${map(doc.sections, ([h, paragraphs]) => `<h2>${esc(h)}</h2>${map(paragraphs, (p) => `<p>${rich(p)}</p>`)}`)}
+${map(doc.sections, ([h, paragraphs], i) => `<h2 id="sec-${i + 1}">${esc(h)}</h2>${map(paragraphs, (p) => `<p>${rich(p)}</p>`)}`)}
 </article>
+</div>
 </div>`;
 
 function write(file, content) {
@@ -364,8 +403,8 @@ for (const l of LANGUAGES) {
   const pages = [
     ['', t.meta.title, t.meta.description, home(l, t)],
     ['pages/start.html', t.meta.startTitle, t.meta.startDescription, start(l, t)],
-    ['pages/privacy.html', t.meta.privacyTitle, t.meta.privacyDescription, legal(t, t.privacy)],
-    ['pages/terms.html', t.meta.termsTitle, t.meta.termsDescription, legal(t, t.terms)],
+    ['pages/privacy.html', t.meta.privacyTitle, t.meta.privacyDescription, legal(l, t, t.privacy)],
+    ['pages/terms.html', t.meta.termsTitle, t.meta.termsDescription, legal(l, t, t.terms)],
   ];
   for (const [path, title, description, body] of pages) {
     write(`public${url(l, path || 'index.html')}`, page(l, t, { path, title, description }, body));
@@ -387,7 +426,7 @@ ${map(sitemap, (u) => `<url><loc>${u}</loc></url>`)}
 write('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('public/manifest.webmanifest', JSON.stringify({
   name: 'AI Development', short_name: 'AI Dev', start_url: '/', display: 'browser',
-  background_color: '#101010', theme_color: '#101010',
+  background_color: '#0e0e0d', theme_color: '#0e0e0d',
   icons: [192, 512].map((s) => ({ src: `/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })),
 }, null, 2));
 write('public/CNAME', 'ai.dominikphotofficial.lt\n');

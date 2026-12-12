@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="AI Development — Your Idea Deserves a Website">
 <meta name="twitter:description" content="An independent web development initiative by Dominik Šuškevič. Explore your ideas and discover what’s possible through individual website development, free of charge.">
 <meta name="twitter:image" content="https://ai.dominikphotofficial.lt/images/og-en.png">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#0e0e0d">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -51,14 +51,13 @@
 <button class="nav-toggle btn btn--ghost btn--small" type="button" aria-expanded="false" aria-controls="site-nav" data-open="Menu" data-close="Close">Menu</button>
 <div class="site-nav" id="site-nav">
 <nav aria-label="Main"><ul class="nav-list">
-<li><a href="#top">Home</a></li>
 <li><a href="#about">About</a></li>
 <li><a href="#what-we-do">What We Do</a></li>
 <li><a href="#how-it-works">How It Works</a></li>
 <li><a href="#projects">Selected Projects</a></li>
 <li><a href="#faq">FAQ</a></li>
-<li><a href="#contact">Contact</a></li>
 </ul></nav>
+<div class="header-actions">
 <nav aria-label="Language"><ul class="lang">
 <li><a href="/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li>
 <li><a href="/lt/" lang="lt" hreflang="lt" title="Lietuvių">LT</a></li>
@@ -67,22 +66,36 @@
 <a class="btn btn--small" href="/pages/start.html">Start a project</a>
 </div>
 </div>
+</div>
 </header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="hero-title">
+<div class="hero-split">
+<div class="hero-copy">
+<div>
+<p class="hero-kicker">Dominik Šuškevič · AI Development</p>
 <h1 id="hero-title"><span>Your idea </span>
 <span>deserves </span>
 <span>a website. </span></h1>
-<div class="grid hero-foot">
-<div class="col-6">
+</div>
+<div class="hero-lead-wrap">
 <p class="lead">Have an idea worth bringing to life? Let’s explore what we can create together. Individual website development, free of charge.</p>
 <div class="actions">
 <a class="btn" href="/pages/start.html">Start a project</a>
 <a class="btn btn--ghost" href="#initiative">Explore the initiative</a>
 </div>
 </div>
-<p class="col-4-end muted">Every submission is read and considered individually. Sending an idea does not guarantee that it will be accepted.</p>
 </div>
+<figure class="hero-frame">
+<div class="media-box"><img src="/images/hero-studio.jpg" alt="Your idea deserves a website." referrerpolicy="no-referrer"></div>
+<figcaption class="hero-note">Every submission is read and considered individually. Sending an idea does not guarantee that it will be accepted.</figcaption>
+</figure>
+</div>
+<ul class="hero-ledger" aria-label="What it is">
+<li><span class="ledger-num">01</span><strong>A personal, independent initiative</strong></li>
+<li><span class="ledger-num">02</span><strong>Individual projects, considered one by one</strong></li>
+<li><span class="ledger-num">03</span><strong>Free development work</strong></li>
+</ul>
 </section>
 
 <section class="section section--alt" id="initiative">
@@ -108,13 +121,13 @@
 <div class="wrap">
 <div class="section-head"><h2>What we can make</h2><p class="lead muted">These are the kinds of projects that can be considered. It is not a promise that every one of them can be completed.</p></div>
 <ul class="index">
-<li><h3>Personal websites</h3><p>A place of your own for who you are and what you do.</p></li>
-<li><h3>Portfolios</h3><p>Photography, film, design or any body of work that needs room to be seen.</p></li>
-<li><h3>Small business websites</h3><p>Clear pages that say what you offer and how to reach you.</p></li>
-<li><h3>Creative projects</h3><p>Festivals, publications, collectives and one-off ideas.</p></li>
-<li><h3>Landing pages</h3><p>A single focused page for an event, release or announcement.</p></li>
-<li><h3>Experimental websites</h3><p>Unusual formats and interactions worth trying out.</p></li>
-<li><h3>Custom web experiences</h3><p>Something that fits none of the above. Describe it and we will see.</p></li>
+<li><div class="index-head"><h3>Personal websites</h3></div><p>A place of your own for who you are and what you do.</p></li>
+<li><div class="index-head"><h3>Portfolios</h3></div><p>Photography, film, design or any body of work that needs room to be seen.</p></li>
+<li><div class="index-head"><h3>Small business websites</h3></div><p>Clear pages that say what you offer and how to reach you.</p></li>
+<li><div class="index-head"><h3>Creative projects</h3></div><p>Festivals, publications, collectives and one-off ideas.</p></li>
+<li><div class="index-head"><h3>Landing pages</h3></div><p>A single focused page for an event, release or announcement.</p></li>
+<li><div class="index-head"><h3>Experimental websites</h3></div><p>Unusual formats and interactions worth trying out.</p></li>
+<li><div class="index-head"><h3>Custom web experiences</h3></div><p>Something that fits none of the above. Describe it and we will see.</p></li>
 </ul>
 </div>
 </section>
@@ -163,6 +176,7 @@
 <section class="section section--light" id="ownership">
 <div class="wrap">
 <div class="section-head"><h2>In the end, it is yours.</h2><p class="lead muted">A handover may include the following, depending on what the project needs.</p></div>
+<div class="ownership-grid">
 <ul class="handover"><li>A dedicated email address</li>
 <li>A GitHub account</li>
 <li>A GitHub repository</li>
@@ -173,6 +187,7 @@
 <li>Necessary account access</li></ul>
 <div class="control"><h3>Only you hold the keys</h3><p>You set your own email password, recovery email and phone, two-factor authentication, GitHub credentials and recovery options. Accounts are never created without your permission, you are asked to complete the sensitive steps yourself, and your passwords are never stored by this website. The transfer is written down so both sides know what was handed over.</p></div>
 </div>
+</div>
 </section>
 
 <section class="section" id="projects">
@@ -180,20 +195,25 @@
 <div class="section-head"><h2>Selected projects</h2><p class="lead muted">Only real work appears here. Descriptions and images will be added once the material is ready.</p></div>
 <div class="projects">
 <article class="project">
-<div class="slot"><span class="slot-tag">Placeholder</span><span class="slot-art" aria-hidden="true">azuolynasfilmfestival</span><span class="slot-note">Screenshot to be added</span></div>
+<figure><div class="media-box media-box--4x3"><img src="/images/project-festival.jpg" alt="azuolynasfilmfestival.lt" referrerpolicy="no-referrer" loading="lazy"></div></figure>
+<div class="project-meta"><span>01</span><span aria-hidden="true">·</span><span>azuolynasfilmfestival.lt</span></div>
 <h3>azuolynasfilmfestival.<wbr>lt</h3>
 <p>Project description and Dominik’s role to be added.</p>
-<a href="https://azuolynasfilmfestival.lt" rel="noopener">Visit website<span class="trap"> azuolynasfilmfestival.lt</span></a>
+<a class="project-link" href="https://azuolynasfilmfestival.lt" rel="noopener">Visit website <span aria-hidden="true">↗</span><span class="trap"> azuolynasfilmfestival.lt</span></a>
 </article>
 <article class="project">
-<div class="slot"><span class="slot-tag">Placeholder</span><span class="slot-art" aria-hidden="true">corporation</span><span class="slot-note">Screenshot to be added</span></div>
+<figure><div class="media-box media-box--4x3"><img src="/images/project-corporation.jpg" alt="corporation.dominikphotofficial.lt" referrerpolicy="no-referrer" loading="lazy"></div></figure>
+<div class="project-meta"><span>02</span><span aria-hidden="true">·</span><span>corporation.dominikphotofficial.lt</span></div>
 <h3>corporation.<wbr>dominikphotofficial.<wbr>lt</h3>
 <p>Project description and Dominik’s role to be added.</p>
-<a href="https://corporation.dominikphotofficial.lt" rel="noopener">Visit website<span class="trap"> corporation.dominikphotofficial.lt</span></a>
+<a class="project-link" href="https://corporation.dominikphotofficial.lt" rel="noopener">Visit website <span aria-hidden="true">↗</span><span class="trap"> corporation.dominikphotofficial.lt</span></a>
 </article>
-<article class="project">
-<div class="slot"><span class="slot-tag">Placeholder</span><span class="slot-art" aria-hidden="true">+</span><span class="slot-note">Other work by Dominik Šuškevič will be listed here.</span></div>
+<article class="project-archive">
+<div>
 <h3>Further projects</h3>
+<p class="muted">Other work by Dominik Šuškevič will be listed here.</p>
+</div>
+<a class="btn btn--ghost btn--small" href="/pages/start.html">Start a project</a>
 </article>
 </div>
 </div>
@@ -201,7 +221,11 @@
 
 <section class="section section--alt" id="about">
 <div class="wrap grid">
-<div class="col-5"><div class="slot slot--portrait"><span class="slot-tag">Placeholder</span><span class="slot-art" aria-hidden="true">DŠ</span><span class="slot-note">Portrait of Dominik to be added</span></div></div>
+<div class="col-5">
+<figure class="hero-frame">
+<div class="media-box media-box--portrait"><img src="/images/about-studio.jpg" alt="Dominik Šuškevič" referrerpolicy="no-referrer" loading="lazy"></div>
+</figure>
+</div>
 <div class="col-7-end stack">
 <h2>About</h2>
 <p class="statement">I’m Dominik Šuškevič, and AI Development is my independent initiative.</p>
@@ -239,13 +263,16 @@
 </section>
 </main>
 <footer class="site-footer">
-<p class="giant wrap" aria-hidden="true">AI Development</p>
-<div class="wrap footer-row">
+<div class="wrap">
+<p class="footer-sign" aria-hidden="true">AI Development</p>
+<div class="footer-row">
 <p>An independent initiative by Dominik Šuškevič. No cookies, no analytics, no tracking.</p>
 <nav aria-label="Legal"><ul>
 <li><a href="/pages/privacy.html">Privacy Policy</a></li>
 <li><a href="/pages/terms.html">Terms of Use</a></li>
+<li><a href="mailto:ai@dominikphotofficial.lt">ai@dominikphotofficial.lt</a></li>
 </ul></nav>
+</div>
 </div>
 </footer>
 </body>

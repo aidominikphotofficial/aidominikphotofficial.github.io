@@ -3,20 +3,27 @@
 export function initProcess() {
   const stage = document.querySelector('.stage');
   const steps = [...document.querySelectorAll('.steps li')];
-  if (!stage || !steps.length || !('IntersectionObserver' in window)) return;
+  if (!stage || !steps.length) return;
 
   const show = (index) => {
+    if (index < 0) return;
     stage.dataset.stage = String(index + 1);
     steps.forEach((step, i) => step.classList.toggle('active', i === index));
   };
 
-  // The active step is the one crossing a line in the lower middle of the screen.
-  const observer = new IntersectionObserver(
-    (entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) show(steps.indexOf(entry.target));
-    }),
-    { rootMargin: '-64% 0px -35% 0px' },
-  );
-  steps.forEach((step) => observer.observe(step));
+  steps.forEach((step, index) => {
+    step.addEventListener('click', () => show(index));
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) show(steps.indexOf(entry.target));
+      }),
+      { rootMargin: '-56% 0px -40% 0px' },
+    );
+    steps.forEach((step) => observer.observe(step));
+  }
+
   show(0);
 }

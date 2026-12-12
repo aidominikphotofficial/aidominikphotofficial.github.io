@@ -3,8 +3,8 @@
   "short_name": "AI Dev",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#101010",
-  "theme_color": "#101010",
+  "background_color": "#0e0e0d",
+  "theme_color": "#0e0e0d",
   "icons": [
     {
       "src": "/icons/icon-192.png",

@@ -1,31 +1,35 @@
 :root {
-  --bg: #101010;
-  --bg-2: #181818;
-  --text: #f5f5f5;
-  --muted: #a0a0a0;
-  --line: #303030;
-  --accent: #ffffff;
-  /* Form borders need 3:1 contrast; --line is for decorative rules only. */
-  --field-line: #6e6e6e;
+  --bg: #0e0e0d;
+  --bg-2: #161614;
+  --bg-3: #1d1d1a;
+  --text: #f2f0eb;
+  --muted: #9b9890;
+  --line: rgba(242, 240, 235, 0.13);
+  --accent: #f2f0eb;
+  --accent-warm: #d4c6a8;
+  /* Form borders need 3:1+ contrast against --bg-2; --line is for hairline rules only. */
+  --field-line: #68665f;
 
   --serif: "Literata", "Iowan Old Style", Georgia, serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --step--1: 0.875rem;
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.625rem);
-  --step-2: clamp(1.5rem, 1.25rem + 1.2vw, 2.5rem);
-  --step-3: clamp(2.125rem, 1.5rem + 3vw, 4.5rem);
-  --hero: clamp(2.9rem, min(16vw, 16vh), 11rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --step-1: clamp(1.1875rem, 1.12rem + 0.35vw, 1.4375rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.95vw, 2.25rem);
+  --step-3: clamp(2rem, 1.55rem + 2.1vw, 3.35rem);
+  --hero: clamp(2.55rem, 1.4rem + 4.4vw, 5.15rem);
 
   --s1: 0.5rem;
   --s2: 1rem;
   --s3: 1.5rem;
   --s4: 2.5rem;
   --s5: 4rem;
-  --section: clamp(4.5rem, 10vw, 9rem);
-  --gutter: clamp(1rem, 4vw, 3.5rem);
-  --max: 90rem;
+  --section: clamp(4.25rem, 8.5vw, 7.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 86rem;
+  --radius: 2px;
 }
-:root:lang(ru) { --hero: clamp(2.35rem, min(13vw, 14vh), 9.75rem); }
-:root:lang(lt) { --hero: clamp(2.9rem, min(15vw, 15vh), 10.5rem); }
+
+:root:lang(ru) { --hero: clamp(2.15rem, 1.2rem + 3.6vw, 4.35rem); }
+:root:lang(lt) { --hero: clamp(2.45rem, 1.35rem + 4vw, 4.85rem); }

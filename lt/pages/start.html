@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="Pradėti projektą — AI Development">
 <meta name="twitter:description" content="Aprašykite savo svetainės idėją. Kiekviena paraiška peržiūrima atskirai.">
 <meta name="twitter:image" content="https://ai.dominikphotofficial.lt/images/og-lt.png">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#0e0e0d">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -51,14 +51,13 @@
 <button class="nav-toggle btn btn--ghost btn--small" type="button" aria-expanded="false" aria-controls="site-nav" data-open="Meniu" data-close="Uždaryti">Meniu</button>
 <div class="site-nav" id="site-nav">
 <nav aria-label="Pagrindinė"><ul class="nav-list">
-<li><a href="/lt/#top">Pradžia</a></li>
 <li><a href="/lt/#about">Apie</a></li>
 <li><a href="/lt/#what-we-do">Ką kuriame</a></li>
 <li><a href="/lt/#how-it-works">Kaip tai vyksta</a></li>
 <li><a href="/lt/#projects">Atrinkti projektai</a></li>
 <li><a href="/lt/#faq">DUK</a></li>
-<li><a href="/lt/#contact">Kontaktai</a></li>
 </ul></nav>
+<div class="header-actions">
 <nav aria-label="Kalba"><ul class="lang">
 <li><a href="/pages/start.html" lang="en" hreflang="en" title="English">EN</a></li>
 <li><a href="/lt/pages/start.html" lang="lt" hreflang="lt" title="Lietuvių" aria-current="true">LT</a></li>
@@ -67,14 +66,20 @@
 <a class="btn btn--small" href="/lt/pages/start.html">Pradėti projektą</a>
 </div>
 </div>
+</div>
 </header>
 <main id="main">
 <div class="wrap">
 <div class="form-page">
+<a class="crumb" href="/lt/">← Pradžia</a>
 <div id="form-intro"><h1>Papasakokite apie savo idėją</h1><p class="lead muted">Keturi trumpi žingsniai. Laukus, pažymėtus „neprivaloma“, galima palikti tuščius.</p></div>
 <noscript><p class="note">Formai reikia JavaScript. Idėją galite aprašyti ir el. paštu: <a href="mailto:ai@dominikphotofficial.lt">ai@dominikphotofficial.lt</a></p></noscript>
 <form id="project-form" novalidate hidden>
 <ol class="progress" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+<div class="step-labels" aria-hidden="true"><span class="current">01 · Apie jus</span>
+<span>02 · Jūsų projektas</span>
+<span>03 · Kelios detalės</span>
+<span>04 · Peržiūra ir siuntimas</span></div>
 <p class="muted small" id="step-status" aria-live="polite"></p>
 <section data-step="0" aria-labelledby="step-0">
 <h2 id="step-0" tabindex="-1">Apie jus</h2>
@@ -244,13 +249,16 @@
 </div>
 </main>
 <footer class="site-footer">
-<p class="giant wrap" aria-hidden="true">AI Development</p>
-<div class="wrap footer-row">
+<div class="wrap">
+<p class="footer-sign" aria-hidden="true">AI Development</p>
+<div class="footer-row">
 <p>Nepriklausoma iniciatyva. Autorius – Dominik Šuškevič. Jokių slapukų, analitikos ar sekimo.</p>
 <nav aria-label="Teisinė informacija"><ul>
 <li><a href="/lt/pages/privacy.html">Privatumo politika</a></li>
 <li><a href="/lt/pages/terms.html">Naudojimosi sąlygos</a></li>
+<li><a href="mailto:ai@dominikphotofficial.lt">ai@dominikphotofficial.lt</a></li>
 </ul></nav>
+</div>
 </div>
 </footer>
 </body>

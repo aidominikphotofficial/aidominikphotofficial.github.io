@@ -10,6 +10,7 @@ export function initForm() {
   const form = document.querySelector('#project-form');
   const panels = [...form.querySelectorAll('[data-step]')];
   const progress = [...document.querySelectorAll('.progress li')];
+  const stepLabels = [...document.querySelectorAll('.step-labels span')];
   const status = document.querySelector('#step-status');
   const alertBox = document.querySelector('#form-alert');
   const back = form.querySelector('[data-back]');
@@ -111,6 +112,7 @@ export function initForm() {
     step = target;
     panels.forEach((panel, i) => { panel.hidden = i !== step; });
     progress.forEach((item, i) => item.classList.toggle('done', i <= step));
+    stepLabels.forEach((label, i) => label.classList.toggle('current', i === step));
     status.textContent = `${format(t.progress, { current: step + 1, total: panels.length })}: ${t.steps[step]}`;
     back.hidden = step === 0;
     next.hidden = step === panels.length - 1;

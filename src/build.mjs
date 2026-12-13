@@ -17,13 +17,15 @@ const PROJECTS = [
     domain: 'azuolynasfilmfestival.lt',
     image: '/assets/aistudio/IMG_7461_f6293504.png',
     frameClass: 'media-box--16x9 media-box--festival',
+    device: 'browser',
     num: '01',
     label: 'AISFF · Film Festival',
   },
   {
     domain: 'corporation.dominikphotofficial.lt',
     image: '/assets/aistudio/IMG_7462_b475bcbf.png',
-    frameClass: 'media-box--4x3 media-box--corp',
+    frameClass: 'media-box--corp',
+    device: 'mobile',
     num: '02',
     label: 'DP | Corporation',
   },
@@ -104,6 +106,7 @@ ${map(LANGUAGES, (x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${ur
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/jost-${l === 'ru' ? 'cyrillic' : 'latin'}-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-${l === 'ru' ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${map(['reset', 'variables', 'typography', 'layout', 'components', 'stage', 'responsive'], (n) => `<link rel="stylesheet" href="/css/${n}.css">`)}
 <script>${BOOT}</script>
@@ -162,7 +165,7 @@ ${footer(l, t)}
 </html>
 `;
 
-const sectionHead = (title, lead) => `<div class="section-head"><h2>${esc(title)}</h2>${lead ? `<p class="lead muted">${esc(lead)}</p>` : ''}</div>`;
+const sectionHead = (title, lead) => `<div class="section-head" data-reveal><h2>${esc(title)}</h2>${lead ? `<p class="lead muted">${esc(lead)}</p>` : ''}</div>`;
 
 // One small page drawn in seven states. CSS does the drawing; process.js picks the state.
 const miniPage = (t) => `<div class="mini">
@@ -199,7 +202,10 @@ const home = (l, t) => `<section class="hero wrap" aria-labelledby="hero-title">
 </div>
 <figure class="hero-frame">
 <div class="media-box"><img src="/images/hero-studio.jpg" alt="${esc(t.hero.title.join(' '))}" referrerpolicy="no-referrer"></div>
-<figcaption class="hero-note">${esc(t.hero.note)}</figcaption>
+<figcaption class="hero-logo-band">
+<div class="hero-logo-frame"><img src="${LOGO_SRC}" alt="AI WebDev — Intelligent Web Solutions" referrerpolicy="no-referrer"></div>
+<div class="hero-logo-meta"><strong>AI WebDev</strong><p class="hero-note">${esc(t.hero.note)}</p></div>
+</figcaption>
 </figure>
 </div>
 <ul class="hero-ledger" aria-label="${esc(t.initiative.isTitle)}">
@@ -209,13 +215,13 @@ ${map(t.initiative.is.slice(0, 3), (item, i) => `<li><span class="ledger-num">0$
 
 <section class="section section--alt" id="initiative">
 <div class="wrap">
-<div class="grid">
+<div class="grid" data-reveal>
 <h2 class="col-5">${esc(t.initiative.title)}</h2>
 <div class="col-7-end stack"><p class="statement">${esc(t.initiative.lead)}</p><p class="muted">${esc(t.initiative.body)}</p></div>
 </div>
 <div class="lists">
-<div><h3>${esc(t.initiative.isTitle)}</h3><ul class="is">${map(t.initiative.is, (x) => `<li>${esc(x)}</li>`)}</ul></div>
-<div><h3>${esc(t.initiative.isNotTitle)}</h3><ul class="not">${map(t.initiative.isNot, (x) => `<li>${esc(x)}</li>`)}</ul></div>
+<div data-reveal data-delay="0"><h3>${esc(t.initiative.isTitle)}</h3><ul class="is">${map(t.initiative.is, (x) => `<li>${esc(x)}</li>`)}</ul></div>
+<div data-reveal data-delay="90"><h3>${esc(t.initiative.isNotTitle)}</h3><ul class="not">${map(t.initiative.isNot, (x) => `<li>${esc(x)}</li>`)}</ul></div>
 </div>
 </div>
 </section>
@@ -224,7 +230,7 @@ ${map(t.initiative.is.slice(0, 3), (item, i) => `<li><span class="ledger-num">0$
 <div class="wrap">
 ${sectionHead(t.work.title, t.work.lead)}
 <ul class="index">
-${map(t.work.items, ([name, text]) => `<li><div class="index-head"><h3>${esc(name)}</h3></div><p>${esc(text)}</p></li>`)}
+${map(t.work.items, ([name, text], i) => `<li data-reveal data-delay="${(i % 4) * 55}"><div class="index-head"><h3>${esc(name)}</h3></div><p>${esc(text)}</p></li>`)}
 </ul>
 </div>
 </section>
@@ -248,8 +254,8 @@ ${map(t.process.steps, ([name, text]) => `<li><div><h3>${esc(name)}</h3><p>${esc
 <div class="wrap">
 ${sectionHead(t.ownership.title, t.ownership.lead)}
 <div class="ownership-grid">
-<ul class="handover">${map(t.ownership.items, (x) => `<li>${esc(x)}</li>`)}</ul>
-<div class="control"><h3>${esc(t.ownership.controlTitle)}</h3><p>${esc(t.ownership.control)}</p></div>
+<ul class="handover">${map(t.ownership.items, (x, i) => `<li data-reveal data-delay="${(i % 4) * 55}">${esc(x)}</li>`)}</ul>
+<div class="control" data-reveal data-delay="90"><h3>${esc(t.ownership.controlTitle)}</h3><p>${esc(t.ownership.control)}</p></div>
 </div>
 </div>
 </section>
@@ -258,14 +264,20 @@ ${sectionHead(t.ownership.title, t.ownership.lead)}
 <div class="wrap">
 ${sectionHead(t.projects.title, t.projects.lead)}
 <div class="projects">
-${map(PROJECTS, ({ domain, image, frameClass, num, label }) => `<article class="project">
-<figure><div class="media-box ${frameClass}"><img src="${image}" alt="${esc(label)} — ${esc(domain)}" referrerpolicy="no-referrer" loading="lazy"></div></figure>
+${map(PROJECTS, ({ domain, image, frameClass, device, num, label }, i) => {
+  const media = `<div class="media-box ${frameClass}"><img src="${image}" alt="${esc(label)} — ${esc(domain)}" referrerpolicy="no-referrer" loading="lazy"></div>`;
+  const framed = device === 'browser'
+    ? `<div class="browser-frame"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(domain)}</span></div>${media}</div>`
+    : `<div class="mobile-frame">${media}</div>`;
+  return `<article class="project" data-reveal data-delay="${i * 90}">
+<figure><div class="showcase-frame">${framed}</div></figure>
 <div class="project-meta"><span>${num}</span><span aria-hidden="true">·</span><span>${esc(label)}</span></div>
 <h3>${domain.replace(/\./g, '.<wbr>')}</h3>
 <p>${esc(t.projects.desc)}</p>
 <a class="project-link" href="https://${domain}" rel="noopener">${esc(t.projects.visit)} <span aria-hidden="true">↗</span><span class="trap"> ${domain}</span></a>
-</article>`)}
-<article class="project-archive">
+</article>`;
+})}
+<article class="project-archive" data-reveal>
 <div>
 <h3>${esc(t.projects.moreTitle)}</h3>
 <p class="muted">${esc(t.projects.more)}</p>
@@ -278,12 +290,12 @@ ${map(PROJECTS, ({ domain, image, frameClass, num, label }) => `<article class="
 
 <section class="section section--alt" id="about">
 <div class="wrap grid">
-<div class="col-5">
+<div class="col-5" data-reveal>
 <figure class="hero-frame">
 <div class="media-box media-box--portrait"><img src="/images/about-studio.jpg" alt="Dominik Šuškevič" referrerpolicy="no-referrer" loading="lazy"></div>
 </figure>
 </div>
-<div class="col-7-end stack">
+<div class="col-7-end stack" data-reveal data-delay="90">
 <h2>${esc(t.about.title)}</h2>
 <p class="statement">${esc(t.about.lead)}</p>
 ${map(t.about.body, (x) => `<p class="muted">${esc(x)}</p>`)}
@@ -299,13 +311,13 @@ ${map(t.about.body, (x) => `<p class="muted">${esc(x)}</p>`)}
 <div class="wrap grid">
 <div class="col-5 sticky">${sectionHead(t.faq.title)}</div>
 <div class="faq col-7-end">
-${map(t.faq.items, ([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)}
+${map(t.faq.items, ([q, a], i) => `<details data-reveal data-delay="${(i % 4) * 45}"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)}
 </div>
 </div>
 </section>
 
 <section class="section" id="contact">
-<div class="wrap">
+<div class="wrap" data-reveal>
 ${sectionHead(t.contact.title, t.contact.lead)}
 <a class="mail-link" href="mailto:${EMAIL}">ai@<wbr>dominikphotofficial.lt</a>
 <p class="muted small">${esc(t.contact.privacy)}</p>

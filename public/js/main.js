@@ -1,10 +1,14 @@
 import { initNavigation } from './navigation.js';
 import { initLanguageLinks } from './localization.js';
-import { initProcess } from './process.js';
+import { initMotion } from './motion.js';
 
 initNavigation();
 initLanguageLinks();
-initProcess();
+initMotion();
+
+if (document.querySelector('.steps')) {
+  import('./process.js').then(({ initProcess }) => initProcess());
+}
 
 if (document.querySelector('#project-form')) {
   import('./form.js').then(({ initForm }) => initForm());

@@ -1,7 +1,7 @@
 :root {
   /* Palette derived directly from the AI WebDev mark & studio projects */
   --bg: #f4f5f2;
-  --bg-2: #e9ede8;
+  --bg-2: #e8ede7;
   --surface: #ffffff;
   --pine: #112a24;
   --text: #13312a;
@@ -12,18 +12,19 @@
   --teal: #278572;
   --mint: #6bd4be;
   --sand: #d2bc91;
-  /* Form borders need 3:1+ contrast against white surface; --line is for hairline rules. */
+  /* Form borders need 3:1+ contrast against white surface; --line is for hairline rules only. */
   --field-line: #6b7f79;
 
+  --display: "Jost", "Manrope", system-ui, -apple-system, sans-serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --step--1: 0.875rem;
   --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
   --step-1: clamp(1.1875rem, 1.12rem + 0.35vw, 1.4375rem);
   --step-2: clamp(1.5rem, 1.3rem + 0.95vw, 2.25rem);
   --step-3: clamp(2rem, 1.55rem + 2.1vw, 3.25rem);
-  --hero: clamp(2.55rem, 1.45rem + 4.3vw, 4.9rem);
+  --hero: clamp(2.6rem, 1.45rem + 4.3vw, 4.9rem);
 
   --s1: 0.5rem;
   --s2: 1rem;
@@ -34,6 +35,7 @@
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --max: 86rem;
   --radius: 4px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root:lang(ru) { --hero: clamp(2.15rem, 1.25rem + 3.5vw, 4.25rem); }

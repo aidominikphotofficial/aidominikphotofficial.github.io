@@ -31,6 +31,7 @@
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/jost-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/reset.css">
 <link rel="stylesheet" href="/css/variables.css">
@@ -88,7 +89,10 @@
 </div>
 <figure class="hero-frame">
 <div class="media-box"><img src="/images/hero-studio.jpg" alt="Ваша идея заслуживает сайта." referrerpolicy="no-referrer"></div>
-<figcaption class="hero-note">Каждая заявка читается и рассматривается отдельно. Отправка идеи не гарантирует, что она будет принята.</figcaption>
+<figcaption class="hero-logo-band">
+<div class="hero-logo-frame"><img src="/assets/aistudio/Generated_Image_December_12__2026_-_2_39PM__1__a70af90e.png" alt="AI WebDev — Intelligent Web Solutions" referrerpolicy="no-referrer"></div>
+<div class="hero-logo-meta"><strong>AI WebDev</strong><p class="hero-note">Каждая заявка читается и рассматривается отдельно. Отправка идеи не гарантирует, что она будет принята.</p></div>
+</figcaption>
 </figure>
 </div>
 <ul class="hero-ledger" aria-label="Что это">
@@ -100,16 +104,16 @@
 
 <section class="section section--alt" id="initiative">
 <div class="wrap">
-<div class="grid">
+<div class="grid" data-reveal>
 <h2 class="col-5">Один человек, по одному проекту.</h2>
 <div class="col-7-end stack"><p class="statement">AI Development — независимый эксперимент Dominik Šuškevič. Он помогает людям превращать собственные идеи в настоящие сайты без оплаты за разработку.</p><p class="muted">Это ещё и способ учиться на практике: пробовать современную веб-разработку, дизайн, программирование и инструменты с ИИ на работе, которая кому-то важна.</p></div>
 </div>
 <div class="lists">
-<div><h3>Что это</h3><ul class="is"><li>Личная независимая инициатива</li>
+<div data-reveal data-delay="0"><h3>Что это</h3><ul class="is"><li>Личная независимая инициатива</li>
 <li>Индивидуальные проекты, по одному</li>
 <li>Бесплатная разработка</li>
 <li>Готовый проект, который принадлежит вам</li></ul></div>
-<div><h3>Чем это не является</h3><ul class="not"><li>Коммерческим агентством</li>
+<div data-reveal data-delay="90"><h3>Чем это не является</h3><ul class="not"><li>Коммерческим агентством</li>
 <li>Сервисом по подписке</li>
 <li>Конструктором сайтов</li>
 <li>Автоматическим генератором сайтов</li></ul></div>
@@ -119,22 +123,22 @@
 
 <section class="section" id="what-we-do">
 <div class="wrap">
-<div class="section-head"><h2>Что можно создать</h2><p class="lead muted">Такие проекты могут быть рассмотрены. Это не обещание, что каждый из них удастся реализовать.</p></div>
+<div class="section-head" data-reveal><h2>Что можно создать</h2><p class="lead muted">Такие проекты могут быть рассмотрены. Это не обещание, что каждый из них удастся реализовать.</p></div>
 <ul class="index">
-<li><div class="index-head"><h3>Личные сайты</h3></div><p>Ваше собственное место: кто вы и чем занимаетесь.</p></li>
-<li><div class="index-head"><h3>Портфолио</h3></div><p>Фотография, кино, дизайн и любые работы, которым нужно пространство.</p></li>
-<li><div class="index-head"><h3>Сайты малого бизнеса</h3></div><p>Понятные страницы о том, что вы предлагаете и как с вами связаться.</p></li>
-<li><div class="index-head"><h3>Творческие проекты</h3></div><p>Фестивали, издания, объединения и разовые идеи.</p></li>
-<li><div class="index-head"><h3>Лендинги</h3></div><p>Одна сфокусированная страница для события, премьеры или объявления.</p></li>
-<li><div class="index-head"><h3>Экспериментальные сайты</h3></div><p>Необычные форматы и взаимодействия, которые стоит попробовать.</p></li>
-<li><div class="index-head"><h3>Индивидуальные решения</h3></div><p>То, что не подходит ни под один пункт. Опишите — посмотрим.</p></li>
+<li data-reveal data-delay="0"><div class="index-head"><h3>Личные сайты</h3></div><p>Ваше собственное место: кто вы и чем занимаетесь.</p></li>
+<li data-reveal data-delay="55"><div class="index-head"><h3>Портфолио</h3></div><p>Фотография, кино, дизайн и любые работы, которым нужно пространство.</p></li>
+<li data-reveal data-delay="110"><div class="index-head"><h3>Сайты малого бизнеса</h3></div><p>Понятные страницы о том, что вы предлагаете и как с вами связаться.</p></li>
+<li data-reveal data-delay="165"><div class="index-head"><h3>Творческие проекты</h3></div><p>Фестивали, издания, объединения и разовые идеи.</p></li>
+<li data-reveal data-delay="0"><div class="index-head"><h3>Лендинги</h3></div><p>Одна сфокусированная страница для события, премьеры или объявления.</p></li>
+<li data-reveal data-delay="55"><div class="index-head"><h3>Экспериментальные сайты</h3></div><p>Необычные форматы и взаимодействия, которые стоит попробовать.</p></li>
+<li data-reveal data-delay="110"><div class="index-head"><h3>Индивидуальные решения</h3></div><p>То, что не подходит ни под один пункт. Опишите — посмотрим.</p></li>
 </ul>
 </div>
 </section>
 
 <section class="section process" id="how-it-works">
 <div class="wrap">
-<div class="section-head"><h2>Как это работает</h2><p class="lead muted">Семь шагов от первой мысли до сайта, который принадлежит вам.</p></div>
+<div class="section-head" data-reveal><h2>Как это работает</h2><p class="lead muted">Семь шагов от первой мысли до сайта, который принадлежит вам.</p></div>
 <div class="process-grid">
 <figure class="stage-wrap">
 <div class="stage" data-stage="7" aria-hidden="true">
@@ -175,40 +179,40 @@
 
 <section class="section section--pine" id="ownership">
 <div class="wrap">
-<div class="section-head"><h2>В итоге всё принадлежит вам.</h2><p class="lead muted">В зависимости от нужд проекта передача может включать:</p></div>
+<div class="section-head" data-reveal><h2>В итоге всё принадлежит вам.</h2><p class="lead muted">В зависимости от нужд проекта передача может включать:</p></div>
 <div class="ownership-grid">
-<ul class="handover"><li>Отдельный адрес электронной почты</li>
-<li>Аккаунт GitHub</li>
-<li>Репозиторий GitHub</li>
-<li>Исходный код сайта</li>
-<li>Необходимые файлы проекта</li>
-<li>Инструкции по настройке домена</li>
-<li>Инструкции по публикации</li>
-<li>Необходимый доступ к аккаунтам</li></ul>
-<div class="control"><h3>Ключи только у вас</h3><p>Вы сами задаёте пароль почты, резервный адрес и телефон, двухфакторную аутентификацию, данные входа в GitHub и способы восстановления. Аккаунты не создаются без вашего разрешения, чувствительные шаги вы выполняете сами, а этот сайт не хранит ваши пароли. Передача фиксируется письменно, чтобы обе стороны знали, что передано.</p></div>
+<ul class="handover"><li data-reveal data-delay="0">Отдельный адрес электронной почты</li>
+<li data-reveal data-delay="55">Аккаунт GitHub</li>
+<li data-reveal data-delay="110">Репозиторий GitHub</li>
+<li data-reveal data-delay="165">Исходный код сайта</li>
+<li data-reveal data-delay="0">Необходимые файлы проекта</li>
+<li data-reveal data-delay="55">Инструкции по настройке домена</li>
+<li data-reveal data-delay="110">Инструкции по публикации</li>
+<li data-reveal data-delay="165">Необходимый доступ к аккаунтам</li></ul>
+<div class="control" data-reveal data-delay="90"><h3>Ключи только у вас</h3><p>Вы сами задаёте пароль почты, резервный адрес и телефон, двухфакторную аутентификацию, данные входа в GitHub и способы восстановления. Аккаунты не создаются без вашего разрешения, чувствительные шаги вы выполняете сами, а этот сайт не хранит ваши пароли. Передача фиксируется письменно, чтобы обе стороны знали, что передано.</p></div>
 </div>
 </div>
 </section>
 
 <section class="section" id="projects">
 <div class="wrap">
-<div class="section-head"><h2>Избранные проекты</h2><p class="lead muted">Здесь только настоящие работы. Описания и изображения появятся, когда будут готовы материалы.</p></div>
+<div class="section-head" data-reveal><h2>Избранные проекты</h2><p class="lead muted">Здесь только настоящие работы. Описания и изображения появятся, когда будут готовы материалы.</p></div>
 <div class="projects">
-<article class="project">
-<figure><div class="media-box media-box--16x9 media-box--festival"><img src="/assets/aistudio/IMG_7461_f6293504.png" alt="AISFF · Film Festival — azuolynasfilmfestival.lt" referrerpolicy="no-referrer" loading="lazy"></div></figure>
+<article class="project" data-reveal data-delay="0">
+<figure><div class="showcase-frame"><div class="browser-frame"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>azuolynasfilmfestival.lt</span></div><div class="media-box media-box--16x9 media-box--festival"><img src="/assets/aistudio/IMG_7461_f6293504.png" alt="AISFF · Film Festival — azuolynasfilmfestival.lt" referrerpolicy="no-referrer" loading="lazy"></div></div></div></figure>
 <div class="project-meta"><span>01</span><span aria-hidden="true">·</span><span>AISFF · Film Festival</span></div>
 <h3>azuolynasfilmfestival.<wbr>lt</h3>
 <p>Здесь будет описание проекта и роль Dominik в нём.</p>
 <a class="project-link" href="https://azuolynasfilmfestival.lt" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span><span class="trap"> azuolynasfilmfestival.lt</span></a>
 </article>
-<article class="project">
-<figure><div class="media-box media-box--4x3 media-box--corp"><img src="/assets/aistudio/IMG_7462_b475bcbf.png" alt="DP | Corporation — corporation.dominikphotofficial.lt" referrerpolicy="no-referrer" loading="lazy"></div></figure>
+<article class="project" data-reveal data-delay="90">
+<figure><div class="showcase-frame"><div class="mobile-frame"><div class="media-box media-box--corp"><img src="/assets/aistudio/IMG_7462_b475bcbf.png" alt="DP | Corporation — corporation.dominikphotofficial.lt" referrerpolicy="no-referrer" loading="lazy"></div></div></div></figure>
 <div class="project-meta"><span>02</span><span aria-hidden="true">·</span><span>DP | Corporation</span></div>
 <h3>corporation.<wbr>dominikphotofficial.<wbr>lt</h3>
 <p>Здесь будет описание проекта и роль Dominik в нём.</p>
 <a class="project-link" href="https://corporation.dominikphotofficial.lt" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span><span class="trap"> corporation.dominikphotofficial.lt</span></a>
 </article>
-<article class="project-archive">
+<article class="project-archive" data-reveal>
 <div>
 <h3>Другие проекты</h3>
 <p class="muted">Здесь появятся другие работы Dominik Šuškevič.</p>
@@ -221,12 +225,12 @@
 
 <section class="section section--alt" id="about">
 <div class="wrap grid">
-<div class="col-5">
+<div class="col-5" data-reveal>
 <figure class="hero-frame">
 <div class="media-box media-box--portrait"><img src="/images/about-studio.jpg" alt="Dominik Šuškevič" referrerpolicy="no-referrer" loading="lazy"></div>
 </figure>
 </div>
-<div class="col-7-end stack">
+<div class="col-7-end stack" data-reveal data-delay="90">
 <h2>О проекте</h2>
 <p class="statement">Я Dominik Šuškevič, и AI Development — моя независимая инициатива.</p>
 <p class="muted">Мне интересны кино, фотография, визуальное повествование, дизайн и веб-разработка. В этом проекте эти увлечения встречаются с идеями других людей.</p>
@@ -241,25 +245,25 @@
 
 <section class="section" id="faq">
 <div class="wrap grid">
-<div class="col-5 sticky"><div class="section-head"><h2>Вопросы</h2></div></div>
+<div class="col-5 sticky"><div class="section-head" data-reveal><h2>Вопросы</h2></div></div>
 <div class="faq col-7-end">
-<details><summary>Разработка действительно бесплатна?</summary><p>Да. За работу по разработке платить не нужно. Платежи другим компаниям — за домен, платный хостинг, шрифты, изображения или сервисы — не покрываются. Такие расходы нужно обсудить и согласовать до начала работы.</p></details>
-<details><summary>Какие сайты принимаются?</summary><p>Могут рассматриваться личные сайты, портфолио, сайты малого бизнеса, творческие проекты, лендинги, эксперименты и нестандартные идеи. Решение зависит от объёма, реализуемости, законности и свободного времени. Крупные интернет-магазины, банковские, медицинские и другие системы с высоким риском вряд ли подойдут.</p></details>
-<details><summary>Кому принадлежит готовый сайт?</summary><p>Вам. Ваши тексты, изображения и бренд остаются вашими, а написанный для проекта код передаётся вам. Сторонние библиотеки, шрифты и медиа сохраняют свои лицензии.</p></details>
-<details><summary>Получу ли я исходный код?</summary><p>Да. Обычно он передаётся в репозитории GitHub под вашим управлением вместе с файлами, нужными для работы сайта.</p></details>
-<details><summary>Нужны ли технические знания?</summary><p>Нет. Вы получите инструкции, а аккаунты можно настроить шаг за шагом. Свои пароли вам нужно хранить самостоятельно.</p></details>
-<details><summary>Можно ли использовать свой домен?</summary><p>Да. Если домен уже есть, вы получите инструкцию по подключению. Если нет, сможете зарегистрировать его на своё имя.</p></details>
-<details><summary>Кто платит за хостинг и продление домена?</summary><p>Вы, если это платно. Домены обычно продлеваются ежегодно. Некоторые статические сайты можно разместить бесплатно, например на GitHub Pages, но у него есть ограничения и он не предназначен для интернет-магазинов.</p></details>
-<details><summary>Входит ли поддержка после запуска?</summary><p>Нет. Поддержка не входит. Помощь после передачи обсуждалась бы отдельно и не обещается.</p></details>
-<details><summary>Как защищены мои персональные данные?</summary><p>Собирается только то, что нужно для рассмотрения идеи. Данные передаются по зашифрованному соединению HTTPS, база закрыта для публичного доступа, и вы можете попросить об удалении. Это не сквозное шифрование: администратор может читать то, что вы отправили, ведь так идея и рассматривается.</p></details>
-<details><summary>Могут ли отклонить мой проект?</summary><p>Да. Некоторые идеи одному человеку не по силам сделать хорошо, а время ограничено. Отказ ничего не говорит о ценности идеи.</p></details>
+<details data-reveal data-delay="0"><summary>Разработка действительно бесплатна?</summary><p>Да. За работу по разработке платить не нужно. Платежи другим компаниям — за домен, платный хостинг, шрифты, изображения или сервисы — не покрываются. Такие расходы нужно обсудить и согласовать до начала работы.</p></details>
+<details data-reveal data-delay="45"><summary>Какие сайты принимаются?</summary><p>Могут рассматриваться личные сайты, портфолио, сайты малого бизнеса, творческие проекты, лендинги, эксперименты и нестандартные идеи. Решение зависит от объёма, реализуемости, законности и свободного времени. Крупные интернет-магазины, банковские, медицинские и другие системы с высоким риском вряд ли подойдут.</p></details>
+<details data-reveal data-delay="90"><summary>Кому принадлежит готовый сайт?</summary><p>Вам. Ваши тексты, изображения и бренд остаются вашими, а написанный для проекта код передаётся вам. Сторонние библиотеки, шрифты и медиа сохраняют свои лицензии.</p></details>
+<details data-reveal data-delay="135"><summary>Получу ли я исходный код?</summary><p>Да. Обычно он передаётся в репозитории GitHub под вашим управлением вместе с файлами, нужными для работы сайта.</p></details>
+<details data-reveal data-delay="0"><summary>Нужны ли технические знания?</summary><p>Нет. Вы получите инструкции, а аккаунты можно настроить шаг за шагом. Свои пароли вам нужно хранить самостоятельно.</p></details>
+<details data-reveal data-delay="45"><summary>Можно ли использовать свой домен?</summary><p>Да. Если домен уже есть, вы получите инструкцию по подключению. Если нет, сможете зарегистрировать его на своё имя.</p></details>
+<details data-reveal data-delay="90"><summary>Кто платит за хостинг и продление домена?</summary><p>Вы, если это платно. Домены обычно продлеваются ежегодно. Некоторые статические сайты можно разместить бесплатно, например на GitHub Pages, но у него есть ограничения и он не предназначен для интернет-магазинов.</p></details>
+<details data-reveal data-delay="135"><summary>Входит ли поддержка после запуска?</summary><p>Нет. Поддержка не входит. Помощь после передачи обсуждалась бы отдельно и не обещается.</p></details>
+<details data-reveal data-delay="0"><summary>Как защищены мои персональные данные?</summary><p>Собирается только то, что нужно для рассмотрения идеи. Данные передаются по зашифрованному соединению HTTPS, база закрыта для публичного доступа, и вы можете попросить об удалении. Это не сквозное шифрование: администратор может читать то, что вы отправили, ведь так идея и рассматривается.</p></details>
+<details data-reveal data-delay="45"><summary>Могут ли отклонить мой проект?</summary><p>Да. Некоторые идеи одному человеку не по силам сделать хорошо, а время ограничено. Отказ ничего не говорит о ценности идеи.</p></details>
 </div>
 </div>
 </section>
 
 <section class="section" id="contact">
-<div class="wrap">
-<div class="section-head"><h2>Контакты</h2><p class="lead muted">Вопросы об идеях и о ваших данных приветствуются.</p></div>
+<div class="wrap" data-reveal>
+<div class="section-head" data-reveal><h2>Контакты</h2><p class="lead muted">Вопросы об идеях и о ваших данных приветствуются.</p></div>
 <a class="mail-link" href="mailto:ai@dominikphotofficial.lt">ai@<wbr>dominikphotofficial.lt</a>
 <p class="muted small">Не присылайте по почте пароли и другие данные для входа.</p>
 <div class="actions"><a class="btn" href="/ru/pages/start.html">Начать проект</a></div>

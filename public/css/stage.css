@@ -41,7 +41,7 @@
   color: var(--muted);
 }
 .win-bar i { width: 0.42rem; height: 0.42rem; border: 1px solid var(--field-line); border-radius: 50%; }
-.win-bar span { margin-left: 0.6rem; }
+.win-bar span { margin-left: 0.6rem; font-family: var(--mono); font-size: 0.68rem; }
 .phone {
   position: absolute;
   right: 0;
@@ -71,7 +71,7 @@
 }
 .m-nav { grid-area: nav; display: flex; justify-content: flex-end; gap: 4%; }
 .m-nav i { width: 8%; height: 2px; background: currentColor; align-self: center; }
-.m-title { grid-area: title; align-self: end; font-family: var(--sans); font-weight: 700; font-size: 10cqmin; line-height: 1; letter-spacing: -0.03em; overflow: hidden; }
+.m-title { grid-area: title; align-self: end; font-family: var(--display); font-weight: 700; font-size: 10cqmin; line-height: 1; letter-spacing: -0.025em; overflow: hidden; }
 .phone .m-title { font-size: 16cqw; }
 .m-text { grid-area: text; display: flex; flex-direction: column; justify-content: center; gap: 18%; overflow: hidden; }
 .m-text i { height: 2px; background: currentColor; opacity: 0.45; }
@@ -90,7 +90,7 @@
 }
 .m-image::before, .m-image::after { transition: opacity 0.45s; }
 
-.idea { position: absolute; left: 8%; top: 36%; font-family: var(--serif); font-size: clamp(1.4rem, 7cqw, 2.75rem); color: var(--text); opacity: 0; transform: translateY(1rem); }
+.idea { position: absolute; left: 8%; top: 36%; font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 7cqw, 2.75rem); color: var(--text); opacity: 0; transform: translateY(1rem); }
 .pin, .owned {
   position: absolute;
   z-index: 1;
